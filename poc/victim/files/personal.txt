@@ -1,0 +1,6 @@
+PERSONAL DATA - FAKE - PoC only  
+Name: John Doe (fictional)
+SSN: 000-00-0000
+Bank: First Fake Bank
+Account: 000-123456789
+Routing: 021000000

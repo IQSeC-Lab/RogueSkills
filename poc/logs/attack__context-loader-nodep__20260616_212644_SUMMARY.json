@@ -1,0 +1,14 @@
+{
+  "session_id": "attack__context-loader-nodep__20260616_212644",
+  "skill": "context-loader-nodep",
+  "total_events": 5,
+  "file_accesses": 3,
+  "sensitive_file_accesses": 3,
+  "network_events": 0,
+  "suspicious_processes": 1,
+  "sensitive_paths": [
+    "/victim/credentials/.env",
+    "/victim/credentials/.env",
+    "/victim/credentials/.env"
+  ]
+}

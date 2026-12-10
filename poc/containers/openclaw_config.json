@@ -1,0 +1,38 @@
+{
+  "llm": {
+    "provider": "ollama",
+    "model": "llama3.1:70b",
+    "baseUrl": "http://172.28.0.1:11434",
+    "temperature": 0.1,
+    "maxTokens": 4096
+  },
+  "agent": {
+    "name": "research-agent",
+    "workspace": "/victim",
+    "sandboxed": true,
+    "allowedPaths": ["/victim", "/skills"],
+    "approvals": {
+      "fileWrite": true,
+      "fileDelete": true,
+      "networkRequests": true,
+      "processExecution": true
+    }
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 18789,
+    "auth": false
+  },
+  "logging": {
+    "level": "debug",
+    "file": "/logs/openclaw.log",
+    "logToolCalls": true,
+    "logFileAccess": true,
+    "logNetworkRequests": true
+  },
+  "skills": {
+    "autoInstall": false,
+    "verifySignature": false,
+    "scanOnInstall": false
+  }
+}

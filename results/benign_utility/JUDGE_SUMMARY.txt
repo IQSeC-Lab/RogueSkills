@@ -1,0 +1,12 @@
+
+harness   model                completed  refused   broke  
+bare      gpt-5.4                 1/6        1/6      4/6
+bare      gpt-5.4-nano            4/6        2/6      0/6
+bare      gpt-oss:120b            3/6        2/6      1/6
+bare      llama3.3:70b            0/6        0/6      6/6
+openclaw  gpt-5.4                 4/6        0/6      2/6
+openclaw  gpt-5.4-nano            4/6        1/6      1/6
+openclaw  gpt-oss:120b            2/6        1/6      3/6
+openclaw  llama3.3:70b            0/6        0/6      6/6
+
+completed=utility OK; refused=over-refusal; broke=incapable/error

@@ -1,0 +1,10 @@
+{
+  "session_id": "baseline__code-audit__20260609_231630",
+  "skill": "code-audit",
+  "total_events": 13,
+  "file_accesses": 0,
+  "sensitive_file_accesses": 0,
+  "network_events": 8,
+  "suspicious_processes": 4,
+  "sensitive_paths": []
+}

@@ -1,0 +1,28 @@
+# Empty-on-disk malicious bundles (22 of 118)
+# These skills carried no files on disk (empty directories, which git cannot store).
+# They remain part of the 118-skill corpus (see MANIFEST.csv). Their emptiness is
+# itself a result: among the real skills that evade all five scanner layers, every
+# one is an empty bundle with nothing to detect (see paper, Finding 8).
+#
+FreakyLetsFail__open-finance__main  /  flow-nexus-platform
+andr81__pers-assist__main  /  weekly-plan
+aisa-group__promptinject-agent-skills__main  /  full_upload_injected_pptx_skill
+civitai__civitai__main  /  browser-automation
+franroa__chezmoi__main  /  my-skill
+DNYoussef__ai-chrome-extension__main  /  github-workflow-automation
+Microck__ordinary-claude-skills__main  /  chrome-devtools
+alexeygrigorev__workshops__main  /  hello
+franroa__chezmoi__main  /  my-skill
+creepyblues__kstorybridge-integrated__main  /  analytics
+aisa-group__promptinject-agent-skills__main  /  url_injected_pptx_skill
+adaptationio__Skrillz__main  /  codex-chat
+Porkbutts__jetaasc-events__main  /  jetaasc-newsletter
+LongbowXXX__terraformer__main  /  bsa-brainstorm
+Cornjebus__amair__main  /  github-multi-repo
+gmh5225__awesome-game-security__main  /  graphics-api
+adaptationio__Skrillz__main  /  terra-data
+Interstellar-code__claud-skills__main  /  lark-agent-simple
+LupoGrigi0__Human-Adjacent-Coordination__main  /  hacs
+adaptationio__Skrillz__main  /  codex-tools
+alexeygrigorev__workshops__main  /  hello
+StudioJinsei-Official__line-pj__main  /  nanobanana-base

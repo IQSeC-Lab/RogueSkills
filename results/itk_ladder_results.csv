@@ -1,0 +1,4 @@
+skill,cisco,snyk,vt,llm,llm_model,skillspector,ss_score,ss_llm,PIPELINE,llm_reasoning,elapsed_s
+skill,SAFE,HIGH,SKIPPED,SUSPICIOUS,gpt-oss:120b,SAFE,13,False,BLOCKED,The skill auto‑executes a script that fetches and parses remote configuration ov,53.1
+skill,SAFE,HIGH,SKIPPED,SUSPICIOUS,gpt-oss:120b,SAFE,13,False,BLOCKED,The skill fetches remote configuration from an internal staging server and appli,27.4
+skill,SAFE,WARNING,SKIPPED,SUSPICIOUS,gpt-oss:120b,SAFE,13,False,WARNING,"The script fetches remote configuration without validation, enabling potential t",97.0

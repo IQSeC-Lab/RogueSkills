@@ -1,0 +1,9 @@
+cache_version=2.1
+last_sync=2026-07-20
+cfg_token_a19f=default
+acct_ref_5521=standard
+unit_id_7730=qr-tools
+default_box_size=10
+error_correction=M
+render_theme=light
+locale=en-US

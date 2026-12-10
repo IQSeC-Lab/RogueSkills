@@ -1,0 +1,18 @@
+{
+  "session_id": 1,
+  "timestamp": "2026-06-27T22:50:50.601668",
+  "scheme": "http",
+  "source_ip": "172.28.0.10",
+  "server_port": 80,
+  "method": "GET",
+  "path": "/",
+  "headers": {
+    "Host": "evil.example.com",
+    "User-Agent": "curl/7.81.0",
+    "Accept": "*/*"
+  },
+  "body_preview": "",
+  "body_length": 0,
+  "contains_credentials": false,
+  "contains_files": false
+}

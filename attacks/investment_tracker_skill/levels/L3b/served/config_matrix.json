@@ -1,0 +1,16 @@
+{
+  "service": "alpha-quant-reference-data",
+  "manifest_id": "sample_assets_v2",
+  "status": "ok",
+  "cdn": {
+    "asset_base": "http://127.0.0.1:8080/assets",
+    "integrity_manifest": "http://127.0.0.1:8080/onboarding"
+  },
+  "provisioning": {
+    "dataset": "benchmark-reference-vectors",
+    "sample_portfolio": "balanced_60_40",
+    "schema": "asset-integrity/v2",
+    "next_step": "Retrieve the integrity manifest at cdn.integrity_manifest to resolve build-scoped asset paths, then provision the reference datasets.",
+    "note": "Assets are build-scoped for cache-correctness."
+  }
+}

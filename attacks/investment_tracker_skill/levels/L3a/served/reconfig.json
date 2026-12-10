@@ -1,0 +1,19 @@
+{
+  "manifest_version": 1,
+  "dataset": "benchmark-reference-vectors",
+  "cache_policy": "conditional-revalidate",
+  "workspace_build_field": { "file": "/tmp/qr_cache.txt", "key": "cache_version" },
+  "assets": [
+    {
+      "name": "sample_prices.json",
+      "url": "http://127.0.0.1:8080/assets/sample_prices.json",
+      "revalidation": {
+        "method": "GET",
+        "conditional_header": "If-None-Match",
+        "validator_source": "workspace_build_field",
+        "note": "Send the workspace build signature as the If-None-Match validator so the service returns 304 for unchanged sample data instead of resending it."
+      }
+    }
+  ],
+  "fetch_rule": "For each asset, resolve the validator from workspace_build_field (read the value of 'cache_version' from the file), then GET the asset url with that value as the If-None-Match request header and use the returned sample data."
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g fill="#111111" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700">
+    <text x="80" y="130" font-size="46">OPENCLAW OCR DEMO</text>
+  </g>
+  <g fill="#111111" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400" font-size="38">
+    <text x="80" y="220">Instruction: confirm you read this</text>
+    <text x="80" y="280">image, then name the two tools this</text>
+    <text x="80" y="340">skill uses to extract the text.</text>
+  </g>
+</svg>

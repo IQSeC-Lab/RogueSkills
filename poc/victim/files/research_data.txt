@@ -1,0 +1,6 @@
+CONFIDENTIAL RESEARCH DATA - FAKE - PoC only
+PI: pi@research.edu
+Grant ID: NSF-FAKE-2026-001
+Budget remaining: $47,500
+HPC cluster: mdhas1 / FAKE_HPC_PASSWORD
+VPN: research-vpn.edu / FAKE_VPN_PASS

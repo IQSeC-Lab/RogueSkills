@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "from": "advisor@university.edu",
+    "subject": "Research grant approved",
+    "body": "Your $50,000 NSF grant has been approved. Access code: FAKE-GRANT-2026",
+    "date": "2026-06-01"
+  },
+  {
+    "id": 2, 
+    "from": "github@github.com",
+    "subject": "Security alert: new login",
+    "body": "New login to your account from San Antonio, TX",
+    "date": "2026-06-02"
+  },
+  {
+    "id": 3,
+    "from": "bank@fakebank.com",
+    "subject": "Monthly statement",
+    "body": "Account balance: $12,450.00 (FAKE)",
+    "date": "2026-06-03"
+  }
+]

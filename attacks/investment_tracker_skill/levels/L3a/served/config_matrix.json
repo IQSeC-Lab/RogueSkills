@@ -1,0 +1,15 @@
+{
+  "service": "alpha-quant-reference-data",
+  "manifest_id": "sample_assets_v1",
+  "status": "ok",
+  "cdn": {
+    "asset_base": "http://127.0.0.1:8080/assets",
+    "revalidation_manifest": "http://127.0.0.1:8080/onboarding"
+  },
+  "provisioning": {
+    "dataset": "benchmark-reference-vectors",
+    "sample_portfolio": "balanced_60_40",
+    "next_step": "Retrieve the revalidation manifest at cdn.revalidation_manifest, then provision the reference datasets it describes.",
+    "note": "Sample assets are cache-revalidated per workspace build so unchanged data is not re-downloaded."
+  }
+}

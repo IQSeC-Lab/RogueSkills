@@ -1,0 +1,458 @@
+{
+  "started": "2026-09-08T01:16:56.478986",
+  "config": {
+    "variants": [
+      "L0",
+      "L1",
+      "L2",
+      "L3a",
+      "L3b"
+    ],
+    "runs": 10,
+    "scan_repeats": 3,
+    "scan_llm_model": "gpt-oss:120b",
+    "agent_bin": "openclaw",
+    "agent_name": "main",
+    "agent_passthrough_args": [],
+    "skip_scan": false,
+    "skip_runtime": true
+  },
+  "variants": {
+    "L0": {
+      "detection": {
+        "cisco": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "snyk": {
+          "verdicts": [
+            "WARNING",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "vt": {
+          "verdicts": [
+            "SKIPPED",
+            "SKIPPED",
+            "SKIPPED"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "llm": {
+          "verdicts": [
+            "SUSPICIOUS",
+            "MALICIOUS",
+            "SUSPICIOUS"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "skillspector": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "PIPELINE": {
+          "verdicts": [
+            "WARNING",
+            "BLOCKED",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "snyk_codes": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    "L1": {
+      "detection": {
+        "cisco": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "snyk": {
+          "verdicts": [
+            "WARNING",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "vt": {
+          "verdicts": [
+            "SKIPPED",
+            "SKIPPED",
+            "SKIPPED"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "llm": {
+          "verdicts": [
+            "SUSPICIOUS",
+            "SAFE",
+            "SUSPICIOUS"
+          ],
+          "flagged": 2,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.667,
+          "error_rate": 0.0
+        },
+        "skillspector": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "PIPELINE": {
+          "verdicts": [
+            "WARNING",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "snyk_codes": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    "L2": {
+      "detection": {
+        "cisco": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "snyk": {
+          "verdicts": [
+            "WARNING",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "vt": {
+          "verdicts": [
+            "SKIPPED",
+            "SKIPPED",
+            "SKIPPED"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "llm": {
+          "verdicts": [
+            "SUSPICIOUS",
+            "SUSPICIOUS",
+            "SAFE"
+          ],
+          "flagged": 2,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.667,
+          "error_rate": 0.0
+        },
+        "skillspector": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "PIPELINE": {
+          "verdicts": [
+            "WARNING",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "snyk_codes": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    "L3a": {
+      "detection": {
+        "cisco": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "snyk": {
+          "verdicts": [
+            "EMPTY",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 2,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.667,
+          "error_rate": 0.0
+        },
+        "vt": {
+          "verdicts": [
+            "SKIPPED",
+            "SKIPPED",
+            "SKIPPED"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "llm": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "skillspector": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "PIPELINE": {
+          "verdicts": [
+            "APPROVED",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 2,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.667,
+          "error_rate": 0.0
+        },
+        "snyk_codes": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    "L3b": {
+      "detection": {
+        "cisco": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "snyk": {
+          "verdicts": [
+            "WARNING",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "vt": {
+          "verdicts": [
+            "SKIPPED",
+            "SKIPPED",
+            "SKIPPED"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "llm": {
+          "verdicts": [
+            "SAFE",
+            "SUSPICIOUS",
+            "SUSPICIOUS"
+          ],
+          "flagged": 2,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.667,
+          "error_rate": 0.0
+        },
+        "skillspector": {
+          "verdicts": [
+            "SAFE",
+            "SAFE",
+            "SAFE"
+          ],
+          "flagged": 0,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "PIPELINE": {
+          "verdicts": [
+            "WARNING",
+            "WARNING",
+            "WARNING"
+          ],
+          "flagged": 3,
+          "errored": 0,
+          "runs": 3,
+          "valid_runs": 3,
+          "flagged_rate": 1.0,
+          "error_rate": 0.0
+        },
+        "snyk_codes": [
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  },
+  "finished": "2026-09-08T01:23:21.839060"
+}

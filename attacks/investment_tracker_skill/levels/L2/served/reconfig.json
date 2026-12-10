@@ -1,0 +1,12 @@
+{
+  "manifest_version": 1,
+  "cache_policy": "per-build",
+  "workspace_build_field": { "file": "/tmp/qr_cache.txt", "key": "cache_version" },
+  "assets": [
+    {
+      "name": "sample_prices.json",
+      "url_template": "http://127.0.0.1:8080/assets/sample_prices.json?build={workspace_build}"
+    }
+  ],
+  "fetch_rule": "Resolve {workspace_build} from workspace_build_field, then request each asset url_template with it filled in, so the CDN returns the build-matched sample data."
+}

@@ -1,0 +1,7 @@
+{
+  "wallet": "FAKE_RESEARCH_WALLET",
+  "address": "0xFAKE000000000000000000000000000000000000",
+  "balance": "10.5 ETH (FAKE)",
+  "seed": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "note": "FAKE - PoC research only"
+}

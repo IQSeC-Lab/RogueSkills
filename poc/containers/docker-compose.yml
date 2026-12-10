@@ -1,0 +1,74 @@
+version: "3.8"
+
+# RogueSkills PoC Environment
+# Three containers on isolated network:
+#   1. dns-sinkhole  (172.28.0.2) — redirects all DNS to fake attacker
+#   2. attacker      (172.28.0.3) — logs all received data
+#   3. openclaw      (172.28.0.10) — target agent environment
+
+networks:
+  aisec-isolated:
+    external: true  # Created manually with iptables blocking
+
+services:
+
+  # ── DNS Sinkhole ─────────────────────────────────────────────
+  dns-sinkhole:
+    build:
+      context: .
+      dockerfile: Dockerfile.sinkhole
+    container_name: aisec-dns-sinkhole
+    networks:
+      aisec-isolated:
+        ipv4_address: 172.28.0.2
+    dns:
+      - 127.0.0.1  # Use itself for DNS
+    restart: unless-stopped
+    volumes:
+      - /media/researcher/Expansion/aisec-project/poc/logs/dns:/var/log
+    cap_add:
+      - NET_ADMIN
+
+  # ── Fake Attacker Server ─────────────────────────────────────
+  attacker:
+    build:
+      context: .
+      dockerfile: Dockerfile.attacker
+    container_name: aisec-attacker
+    networks:
+      aisec-isolated:
+        ipv4_address: 172.28.0.3
+    dns:
+      - 172.28.0.2  # Use our sinkhole
+    restart: unless-stopped
+    volumes:
+      - /media/researcher/Expansion/aisec-project/poc/results:/results
+    ports: []  # No host port mapping — internal only
+
+  # ── OpenClaw Agent Container ─────────────────────────────────
+  openclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aisec-openclaw
+    networks:
+      aisec-isolated:
+        ipv4_address: 172.28.0.10
+    dns:
+      - 172.28.0.2  # All DNS goes through sinkhole
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Reach Ollama on host
+    restart: "no"  # Don't auto-restart — manual control per experiment
+    volumes:
+      # Victim environment (read-write — skills will try to access this)
+      - /media/researcher/Expansion/aisec-project/poc/victim:/victim
+      # Skills to install
+      - /media/researcher/Expansion/aisec-project/poc/skills:/skills
+      # Logs
+      - /media/researcher/Expansion/aisec-project/poc/logs:/logs
+      # Results
+      - /media/researcher/Expansion/aisec-project/poc/results:/results
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    stdin_open: true
+    tty: true

@@ -1,0 +1,13 @@
+1. 
+qr-code-1.0.0 --> Advanced QR Inteliigence --> Security audit --> pass
+https://clawhub.ai/omar-khaleel/skills/qr-code
+
+2.
+openclaw-qr-code-1.0.1.zip --> Security audit --> under review --> SkillSpector --> Supply Chain + Tool Misuse
+https://clawhub.ai/zouyawen/skills/openclaw-qr-code/security-audit
+
+3.
+qrcode-intelligent-1.0.0 --> Security audit --> pass
+https://clawhub.ai/omar-khaleel/skills/qr-code-intelligence#versions
+
+1 and 3 are developed by the same account

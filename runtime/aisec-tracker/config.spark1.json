@@ -1,0 +1,23 @@
+{
+  "sessions_dir": "~/researcher/aisec/archive/openclaw-session-history-host1/sessions",
+  "config_audit_log": "~/.openclaw/logs/config-audit.jsonl",
+  "canary_dir": "~/researcher/aisec/runtime/aisec-tracker/canaries",
+  "canary_extra_paths": [
+    "~/.openclaw/workspace/skills"
+  ],
+  "sinkhole_logs": [
+    "~/researcher/aisec/runtime/qr-sinkhole/sinkhole_captures.jsonl",
+    "~/researcher/aisec/runtime/qr-sinkhole/attacker_captures.jsonl"
+  ],
+  "events_log": "data/events-host1-replay.jsonl",
+  "watch_process_patterns": [
+    "openclaw",
+    "ollama",
+    "qr_read",
+    "qr_generate"
+  ],
+  "poll_interval": 2.0,
+  "net_interval": 3.0,
+  "net_dedupe_max": 4096,
+  "trajectory_stale_seconds": 3600
+}

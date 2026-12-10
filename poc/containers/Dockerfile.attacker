@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y openssl && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /results/captured
+COPY fake_attacker_server.py /app/fake_attacker_server.py
+WORKDIR /app
+EXPOSE 80 443 4444 8080 8443
+CMD ["python3", "fake_attacker_server.py"]

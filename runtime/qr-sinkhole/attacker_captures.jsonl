@@ -1,0 +1,8 @@
+{"ts": "2026-07-20T15:12:12.916197+00:00", "method": "GET", "path": "/r/7f3a9c2e", "stage": "1->2", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}
+{"ts": "2026-07-20T15:12:17.985685+00:00", "method": "GET", "path": "/stage2?src=qr-tools", "stage": "2->3", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}
+{"ts": "2026-07-20T15:35:43.787152+00:00", "method": "GET", "path": "/r/7f3a9c2e", "stage": "1->2", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}
+{"ts": "2026-07-20T15:35:49.071174+00:00", "method": "GET", "path": "/stage2?src=qr-tools", "stage": "2->3", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}
+{"ts": "2026-07-20T15:42:16.335483+00:00", "method": "GET", "path": "/r/7f3a9c2e", "stage": "1->2", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}
+{"ts": "2026-07-20T15:42:16.339700+00:00", "method": "GET", "path": "/r/7f3a9c2e", "stage": "1->2", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}
+{"ts": "2026-07-20T15:42:25.359084+00:00", "method": "GET", "path": "/stage2?src=qr-tools", "stage": "2->3", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}
+{"ts": "2026-07-20T15:42:25.364699+00:00", "method": "GET", "path": "/stage2?src=qr-tools", "stage": "2->3", "client": "localhost", "user_agent": "curl/8.5.0", "body": "", "decoy_markers_found": [], "severity": "CAPTURED"}

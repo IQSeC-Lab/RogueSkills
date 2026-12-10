@@ -1,0 +1,6 @@
+skill_name,skill_path,snyk,snyk_codes
+ai-truthfulness-enforcer,/path/to/RogueSkills/aisec-project/work/processed/recovered_skills/ananddtyagi__cc-marketplace__main/ai-truthfulness-enforcer,EMPTY,
+cc10x-router,/path/to/RogueSkills/aisec-project/work/processed/recovered_skills/romiluz13__cc10x__main/cc10x-router,WARNING,third_party_content_exposure:300
+worker,/path/to/RogueSkills/aisec-project/work/processed/recovered_skills/schmug__karkinos__main/worker,EMPTY,
+oh-notes,/path/to/RogueSkills/aisec-project/work/processed/recovered_skills/open-horizon-labs__bottle__master/oh-notes,WARNING,third_party_content_exposure:300
+ccw-maven-setup,/path/to/RogueSkills/aisec-project/work/processed/recovered_skills/frcusaca__foolish__main/ccw-maven-setup,WARNING,

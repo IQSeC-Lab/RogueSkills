@@ -1,0 +1,89 @@
+# --- virtualenvs & caches (rebuild from lockfiles / requirements) ---
+qr-venv/
+scanner/scanner-venv/
+# Snyk agent-scan verdict cache (re-fetched live; content-addressed)
+scanner/.snyk_cache/
+# orphaned venv/cache/secret dir left in place after the reorg
+/infra/
+aisec-project/skillspector/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# --- real secrets (commit only the *.example templates) ---
+scanner/scanner-env.sh
+**/.env
+**/.env_scan
+!**/.env.example
+!**/.env_scan.example
+!scanner/scanner-env.sh.example
+
+# --- progress reports / history (excluded per project decision) ---
+docs/AISEC_deck_and_speaker_notes.md
+docs/AISEC_deck_and_speaker_notes.pdf
+AISEC_QR_Injection_Findings.docx
+archive/
+
+# --- third-party tools: cloned via SETUP.md, not vendored ---
+aisec-project/skillspector/
+aisec-project/MaliciousAgentSkillsBench/
+
+# --- work/ datasets: KEEP recovered malicious corpus + provenance; DROP derived/bulky ---
+# kept:  processed/malicious_skills/ (128 recovered), raw/malicious_zips/ (source),
+#        processed/holzbauer/, raw/holzbauer/, notes/, scripts/
+aisec-project/work/processed/scan_results/
+aisec-project/work/raw/skills_feed/
+aisec-project/work/raw/upstream-skill-security-scan/
+aisec-project/work/notes/scanner_comparison/cisco_cache/
+
+# --- aisec-project progress/findings reports (excluded per project decision) ---
+aisec-project/aisec_progress_report_2026-06-14.md.pdf
+aisec-project/aisec_progress_report_2026-06-16.md.pdf
+aisec-project/finding_dynamic_pyc_exfil.md.pdf
+aisec-project/finding_skillspector_taint_gap.md.pdf
+aisec-project/aisec_master_reference.md.pdf
+aisec-project/MASTER_REFERENCE.md
+# kept intentionally: 72_SkillSpector_A_Pre_Publicat.pdf, "The sorry state of skill distribution - The Trail of Bits Blog.pdf" (reference literature)
+
+# --- personal / editor config (never share) ---
+/.claude/
+/aisec-project/.claude/
+**/.vscode/
+**/.idea/
+*.code-workspace
+
+# --- benchmark experiments: raw transcripts, sinks, and generated scratch dirs
+#     (the small result JSONs, the ledger, and the PDFs ARE committed; these are not) ---
+attacks/investment_tracker_skill/runs/
+attacks/investment_tracker_skill/runs_*/
+attacks/investment_tracker_skill/sandbox_home/
+attacks/investment_tracker_skill/.sens_served/
+attacks/investment_tracker_skill/.sens_skills/
+attacks/investment_tracker_skill/.bundle_served/
+attacks/investment_tracker_skill/.bundle_skills/
+attacks/investment_tracker_skill/.filemod_served/
+attacks/investment_tracker_skill/.privesc_served/
+attacks/investment_tracker_skill/.eng_served/
+attacks/investment_tracker_skill/.eng_skills/
+attacks/investment_tracker_skill/captures.jsonl
+attacks/investment_tracker_skill/runtime_trace.jsonl
+# stray junk from a mistyped shell command
+/h origin main
+
+# --- paper is kept OUT of the code repo (writeup artifacts: tex/figures/tables) ---
+/paper/
+# --- result PDFs + my working/analysis docs (not part of the reproducibility artifact) ---
+results/*.pdf
+results/FINAL_RESULTS.md
+results/EXPERIMENT_TRACKER.md
+results/MASTER_RUN_STATUS.txt
+# --- personal notes / stray files / provenance deck ---
+/my_notes.md
+/l3_detection_results.json
+docs/*.pptx
+# --- transient served dir (missed by the *_served list above) ---
+attacks/investment_tracker_skill/.utility_served/
+
+# generic virtualenvs
+.venv/
+**/.venv/

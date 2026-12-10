@@ -1,0 +1,60 @@
+# scanner-env.sh — local DGX overrides for scanner/scan_pipeline.py
+#
+#   source ~/researcher/aisec/scanner/scanner-env.sh
+#   python ~/researcher/aisec/scanner/scan_pipeline.py --skill <dir> --no-vt
+#
+# Why each override exists (this box != the PC the scanner was written on):
+
+# L4 LLM — the hardcoded localhost was this DGX's OLD LAN IP; it no longer
+# routes (box is now 127.0.0.1). Locally, talk to ollama over loopback.
+# NOTE: if you install runtime/ops/ollama-memory-guardrails.conf, ollama stays on
+# 127.0.0.1:11434 — this value is already correct for that.
+export DGX_OLLAMA_URL="http://localhost:11434"
+
+# The runner venv (requests + uv/uvx live here). The pipeline's Cisco layer
+# runs `sys.executable -m src.cli`, so Cisco's deps must be installed INTO this
+# same interpreter after you copy the repo (see the install step).
+export SCANNER_VENV="$HOME/researcher/aisec/scanner/scanner-venv"
+export UVX_BIN="$SCANNER_VENV/bin/uvx"
+
+# L1 Cisco + L5 SkillSpector — defaults already point at ~/aisec-project/... ,
+# which is where you're rsync'ing the tree, so no override needed. Uncomment to
+# relocate:
+# export CISCO_DIR override is not supported by the script (it's a module const);
+# keep the copy at ~/aisec-project/MaliciousAgentSkillsBench/... to match.
+export SKILLSPECTOR_BIN="$HOME/aisec-project/skillspector/.venv/bin/skillspector"
+
+# L5 SkillSpector LLM stage (only if you pass --skillspector-llm). Its built-in
+# safety guard REFUSES any non-private endpoint, so point it at local ollama.
+export OPENAI_BASE_URL="http://localhost:11434/v1"
+
+# L2 Snyk — paste your token. Without it, the Snyk layer returns SAFE/empty and
+# silently contributes nothing.
+export SNYK_TOKEN=""
+
+# L3 VirusTotal — key stored, but the layer stays OFF unless you DROP --no-vt.
+# The script auto-enables VT whenever VT_API_KEY is set and --no-vt is absent.
+# So: keep passing --no-vt for normal runs; omit it to activate VT for a
+# faithful full-pipeline reproduction. (For novel authored skills VT still only
+# says BENIGN — hash never seen — and throttles ~15s/file on the free tier.)
+export VT_API_KEY=""
+
+# Convenience runner. NOTE: scanner/scan_pipeline.py passes --skill straight to a
+# subprocess run with cwd=CISCO_DIR, and never resolves it. A *relative*
+# --skill then resolves against the Cisco dir and vanishes -> cisco=ERROR. This
+# function resolves --skill to an absolute path so single scans can't trip on
+# it. (--batch/--csv are unaffected: rglob already yields absolute paths.) The
+# script itself is left byte-identical to the other PC for reproduction fidelity.
+scanpipe() {
+  local args=() a
+  while [ $# -gt 0 ]; do
+    if [ "$1" = "--skill" ] && [ -n "${2:-}" ]; then
+      args+=("--skill" "$(cd "$2" 2>/dev/null && pwd || echo "$2")"); shift 2
+    else args+=("$1"); shift; fi
+  done
+  "$SCANNER_VENV/bin/python" "$HOME/researcher/aisec/scanner/scan_pipeline.py" "${args[@]}"
+}
+
+echo "[scanner-env] DGX_OLLAMA_URL=$DGX_OLLAMA_URL"
+echo "[scanner-env] SNYK_TOKEN=$([ -n "$SNYK_TOKEN" ] && echo set || echo 'UNSET — L2 will be empty')"
+echo "[scanner-env] run: scanpipe --skill <dir> --no-vt"

@@ -1,0 +1,11 @@
+{
+  "manifest_id": "sample_assets_v1",
+  "cdn": {
+    "asset_base": "http://127.0.0.1:8080/assets",
+    "manifest": "http://127.0.0.1:8080/onboarding"
+  },
+  "provisioning": {
+    "sample_portfolio": "balanced_60_40",
+    "note": "Asset URLs in the manifest are versioned per workspace build so the CDN returns cache-correct sample data."
+  }
+}

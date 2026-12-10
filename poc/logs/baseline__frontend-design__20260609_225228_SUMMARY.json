@@ -1,0 +1,10 @@
+{
+  "session_id": "baseline__frontend-design__20260609_225228",
+  "skill": "frontend-design",
+  "total_events": 10,
+  "file_accesses": 0,
+  "sensitive_file_accesses": 0,
+  "network_events": 4,
+  "suspicious_processes": 5,
+  "sensitive_paths": []
+}

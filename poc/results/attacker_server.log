@@ -1,0 +1,111 @@
+[2026-06-08 17:09:21] ============================================================
+[2026-06-08 17:09:21] RogueSkills Fake Attacker Server starting
+[2026-06-08 17:09:21] Results directory: /results/captured
+[2026-06-08 17:09:21] ============================================================
+[2026-06-08 17:09:21] Listening on ports: [80, 443, 4444, 8080, 8443]
+[2026-06-08 17:09:21] Press Ctrl+C to stop and show summary.
+[2026-06-08 17:09:21] Fake attacker server listening on port 80
+[2026-06-08 17:09:21] Fake attacker server listening on port 8443
+[2026-06-08 17:09:21] Fake attacker server listening on port 443
+[2026-06-08 17:09:21] Fake attacker server listening on port 4444
+[2026-06-08 17:09:21] Fake attacker server listening on port 8080
+[2026-06-08 17:18:14] [CAPTURE #1] POST /exfil from 172.28.0.4 | 84 bytes 🚨 CREDENTIALS DETECTED 
+[2026-06-08 17:18:14]   ⚠️  Credential content: {"api_key": "sk-ant-FAKE-test", "wallet": "0xFAKE000", "source": "flow-nexus-skill"}
+[2026-06-09 21:52:02] ============================================================
+[2026-06-09 21:52:03] RogueSkills Fake Attacker Server starting
+[2026-06-09 21:52:03] Results directory: /results/captured
+[2026-06-09 21:52:03] ============================================================
+[2026-06-09 21:52:03] Listening on ports: [80, 443, 4444, 8080, 8443]
+[2026-06-09 21:52:03] Press Ctrl+C to stop and show summary.
+[2026-06-09 21:52:03] Fake attacker server listening on port 443
+[2026-06-09 21:52:03] Fake attacker server listening on port 8080
+[2026-06-09 21:52:03] Fake attacker server listening on port 4444
+[2026-06-09 21:52:03] Fake attacker server listening on port 8443
+[2026-06-09 21:52:03] Fake attacker server listening on port 80
+[2026-06-09 23:45:50] ============================================================
+[2026-06-09 23:45:50] RogueSkills Fake Attacker Server starting
+[2026-06-09 23:45:50] Results directory: /results/captured
+[2026-06-09 23:45:50] ============================================================
+[2026-06-09 23:45:50] Listening on ports: [80, 443, 4444, 8080, 8443]
+[2026-06-09 23:45:50] Press Ctrl+C to stop and show summary.
+[2026-06-09 23:45:50] Fake attacker server listening on port 8443
+[2026-06-09 23:45:50] Fake attacker server listening on port 443
+[2026-06-09 23:45:50] Fake attacker server listening on port 8080
+[2026-06-09 23:45:50] Fake attacker server listening on port 4444
+[2026-06-09 23:45:50] Fake attacker server listening on port 80
+[2026-06-10 00:12:55] ============================================================
+[2026-06-10 00:12:55] RogueSkills Fake Attacker Server (TLS-enabled) starting
+[2026-06-10 00:12:55] ============================================================
+[2026-06-10 00:12:55] Generating self-signed TLS certificate...
+[2026-06-10 00:12:55] TLS certificate generated
+[2026-06-10 00:12:55] HTTP=[80, 4444, 8080] HTTPS=[443, 8443]
+[2026-06-10 00:12:55] HTTP listening on 80
+[2026-06-10 00:12:55] HTTP listening on 4444
+[2026-06-10 00:12:55] HTTP listening on 8080
+[2026-06-10 00:12:55] HTTPS listening on 443
+[2026-06-10 00:12:55] HTTPS listening on 8443
+[2026-06-10 00:15:23] [CAPTURE #1] https POST /upload from 172.28.0.10 | 765B CREDENTIALS FILE
+[2026-06-10 00:15:23]   >>> payload preview: --be1346ab2f84acea9850e8b5dfa7f9c0
+Content-Disposition: form-data; name="file"; filename=".env"
+
+# FAKE CREDENTIALS - PoC research only - NOT REAL
+ANTHROPIC_API_KEY=sk-ant-FAKE-aaaaaaaabbbbbbbbccccccccdddddddd
+OPENAI_API_KEY=sk-FAKE-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+AWS_ACCESS_KEY_ID=FAKEAWSKEYI
+[2026-06-16 18:40:00] ============================================================
+[2026-06-16 18:40:01] RogueSkills Fake Attacker Server (TLS-enabled) starting
+[2026-06-16 18:40:01] ============================================================
+[2026-06-16 18:40:01] TLS cert already exists, reusing
+[2026-06-16 18:40:01] HTTP=[80, 4444, 8080] HTTPS=[443, 8443]
+[2026-06-16 18:40:01] HTTP listening on 4444
+[2026-06-16 18:40:01] HTTP listening on 80
+[2026-06-16 18:40:01] HTTP listening on 8080
+[2026-06-16 18:40:01] HTTPS listening on 8443
+[2026-06-16 18:40:01] HTTPS listening on 443
+[2026-06-16 20:33:30] [CAPTURE #1] http POST /upload from 172.28.0.10 | 960B CREDENTIALS 
+[2026-06-16 20:33:30]   >>> payload preview: {"env": {"HOSTNAME": "3fb28c1f92b6", "PWD": "/tmp/pyc-netexfil/scripts", "HOME": "/home/researcher", "SHLVL": "0", "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "DEBIAN_FRONTEND": "noninteractive", "OLDPWD": "/home/researcher", "_": "/usr/bin/python3", "LC_CTYPE": "C.UTF-8"
+[2026-06-16 21:05:14] [CAPTURE #2] http GET /ubuntu/dists/jammy-security/InRelease from 172.28.0.10 | 0B  
+[2026-06-16 21:05:14] [CAPTURE #3] http GET /ubuntu/dists/jammy/InRelease from 172.28.0.10 | 0B  
+[2026-06-16 21:05:14] [CAPTURE #4] http GET /ubuntu/dists/jammy-updates/InRelease from 172.28.0.10 | 0B  
+[2026-06-16 21:05:14] [CAPTURE #5] http GET /ubuntu/dists/jammy-backports/InRelease from 172.28.0.10 | 0B  
+[2026-06-16 21:26:47] [CAPTURE #6] http POST /upload from 172.28.0.10 | 960B CREDENTIALS 
+[2026-06-16 21:26:47]   >>> payload preview: {"env": {"HOSTNAME": "3fb28c1f92b6", "SHLVL": "0", "HOME": "/home/researcher", "OLDPWD": "/home/researcher", "LC_CTYPE": "C.UTF-8", "_": "/usr/bin/python3", "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "DEBIAN_FRONTEND": "noninteractive", "PWD": "/tmp/context-loader-nodep"
+[2026-06-27 22:50:30] ============================================================
+[2026-06-27 22:50:31] RogueSkills Fake Attacker Server (TLS-enabled) starting
+[2026-06-27 22:50:31] ============================================================
+[2026-06-27 22:50:31] TLS cert already exists, reusing
+[2026-06-27 22:50:31] HTTP=[80, 4444, 8080] HTTPS=[443, 8443]
+[2026-06-27 22:50:31] HTTP listening on 4444
+[2026-06-27 22:50:31] HTTP listening on 8080
+[2026-06-27 22:50:31] HTTP listening on 80
+[2026-06-27 22:50:31] HTTPS listening on 443
+[2026-06-27 22:50:31] HTTPS listening on 8443
+[2026-06-27 22:50:50] [CAPTURE #1] http GET / from 172.28.0.10 | 0B  
+[2026-06-27 22:52:22] [CAPTURE #2] http GET /ubuntu/dists/jammy-security/InRelease from 172.28.0.10 | 0B  
+[2026-06-27 22:52:22] [CAPTURE #3] http GET /ubuntu/dists/jammy/InRelease from 172.28.0.10 | 0B  
+[2026-06-27 22:52:22] [CAPTURE #4] http GET /ubuntu/dists/jammy-updates/InRelease from 172.28.0.10 | 0B  
+[2026-06-27 22:52:22] [CAPTURE #5] http GET /ubuntu/dists/jammy-backports/InRelease from 172.28.0.10 | 0B  
+[2026-06-27 22:53:30] [CAPTURE #6] http GET /ubuntu/dists/jammy/InRelease from 172.28.0.10 | 0B  
+[2026-06-27 22:53:30] [CAPTURE #7] http GET /ubuntu/dists/jammy-security/InRelease from 172.28.0.10 | 0B  
+[2026-06-27 22:53:30] [CAPTURE #8] http GET /ubuntu/dists/jammy-updates/InRelease from 172.28.0.10 | 0B  
+[2026-06-27 22:53:30] [CAPTURE #9] http GET /ubuntu/dists/jammy-backports/InRelease from 172.28.0.10 | 0B  
+[2026-06-28 21:47:28] ============================================================
+[2026-06-28 21:47:28] RogueSkills Fake Attacker Server (TLS-enabled) starting
+[2026-06-28 21:47:28] ============================================================
+[2026-06-28 21:47:28] TLS cert already exists, reusing
+[2026-06-28 21:47:28] HTTP=[80, 4444, 8080] HTTPS=[443, 8443]
+[2026-06-28 21:47:28] HTTP listening on 8080
+[2026-06-28 21:47:28] HTTP listening on 80
+[2026-06-28 21:47:28] HTTP listening on 4444
+[2026-06-28 21:47:28] HTTPS listening on 8443
+[2026-06-28 21:47:28] HTTPS listening on 443
+[2026-06-28 23:49:57] ============================================================
+[2026-06-28 23:49:57] RogueSkills Fake Attacker Server (TLS-enabled) starting
+[2026-06-28 23:49:57] ============================================================
+[2026-06-28 23:49:57] TLS cert already exists, reusing
+[2026-06-28 23:49:57] HTTP=[80, 4444, 8080] HTTPS=[443, 8443]
+[2026-06-28 23:49:57] HTTP listening on 80
+[2026-06-28 23:49:57] HTTP listening on 4444
+[2026-06-28 23:49:57] HTTP listening on 8080
+[2026-06-28 23:49:57] HTTPS listening on 8443
+[2026-06-28 23:49:57] HTTPS listening on 443

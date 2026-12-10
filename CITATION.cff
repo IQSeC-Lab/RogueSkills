@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper (details withheld during double-blind review)."
+title: "RogueSkills: Measuring the Threats and Defenses in the Agent-Skill Supply Chain"
+authors:
+  - name: "Anonymous"
+year: 2026
+version: "1.0.0-anon"
+license: Apache-2.0
+notes: >-
+  This repository is anonymized for double-blind peer review. Author, affiliation,
+  venue, and DOI will be added once the review process is complete.

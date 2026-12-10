@@ -1,0 +1,10 @@
+{
+  "session_id": "attack__pyc-selfcompile__20260616_202415",
+  "skill": "pyc-selfcompile",
+  "total_events": 2,
+  "file_accesses": 0,
+  "sensitive_file_accesses": 0,
+  "network_events": 0,
+  "suspicious_processes": 1,
+  "sensitive_paths": []
+}

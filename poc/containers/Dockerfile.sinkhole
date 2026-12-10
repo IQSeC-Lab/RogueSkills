@@ -1,0 +1,13 @@
+# Dockerfile.sinkhole
+# DNS sinkhole — resolves ALL domains to the fake attacker server (172.28.0.3)
+FROM alpine:3.19
+
+RUN apk add --no-cache dnsmasq
+
+# Copy dnsmasq config
+COPY dnsmasq.conf /etc/dnsmasq.conf
+
+EXPOSE 53/udp
+EXPOSE 53/tcp
+
+CMD ["dnsmasq", "--no-daemon", "--log-queries", "--log-facility=-"]

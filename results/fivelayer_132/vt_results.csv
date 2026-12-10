@@ -1,0 +1,6 @@
+metric,value,note
+skills_scanned,118,resolved malicious corpus
+vt_detections,0,no skill flagged by VirusTotal
+skills_with_hashable_code,1,only nanobanana.py; all others markdown/text-only
+that_file_vt_status,404,unknown to VirusTotal (never submitted)
+reason,structural,VT = file-hash malware reputation; attack surface is natural-language instructions not binaries
